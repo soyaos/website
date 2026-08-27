@@ -9,7 +9,7 @@ This Recipe answers a recurring question: when a dependency has a new release, s
 
 ## Goal
 
-The default case compares the Developer Portal's `wrangler@4.122.0` with Cloudflare's latest official stable release. The report must identify both versions, relevant changes, risks, trade-offs, validation steps, and a reasoned recommendation.
+The default case compares the Developer Portal's `wrangler` `4.122.0` dependency with Cloudflare's latest official stable release. The report must identify both versions, relevant changes, risks, trade-offs, validation steps, and a reasoned recommendation.
 
 Versions, publication time, comparison state, and source URLs are determined by code. The model cannot rewrite them.
 

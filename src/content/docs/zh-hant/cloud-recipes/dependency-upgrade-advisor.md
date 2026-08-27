@@ -9,7 +9,7 @@ category: cloud-recipes
 
 ## 案例目標
 
-預設案例比較 Developer Portal 使用的 `wrangler@4.122.0` 與 Cloudflare 官方發佈的最新穩定版。最終報告必須列出目前版本、最新版本、重要變更、風險、取捨、驗證步驟和推薦結論。
+預設案例比較 Developer Portal 使用的 `wrangler` `4.122.0` 與 Cloudflare 官方發佈的最新穩定版。最終報告必須列出目前版本、最新版本、重要變更、風險、取捨、驗證步驟和推薦結論。
 
 版本、發佈時間、比較狀態和來源 URL 都由程式碼決定，模型不能改寫。
 
