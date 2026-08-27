@@ -22,6 +22,8 @@ const expectedDocSlugs = [
   "cli-v0",
   "http-api",
   "cloud-recipes/wechat-skill-research",
+  "cloud-recipes/dependency-upgrade-advisor",
+  "cloud-recipes/multilingual-release-notes",
 ];
 const expectedPublicPairs = locales.length * (editorialPaths.length + expectedDocSlugs.length);
 const opaqueKeyMarkers = {
@@ -64,22 +66,30 @@ for (const locale of locales) {
 }
 
 for (const locale of locales) {
-  const path = `${locale}/docs/cloud-recipes/wechat-skill-research`;
-  const html = read(`${path}.html`);
-  const markdown = read(`${path}.md`);
-  const canonical = `https://soyaos.ai/${path}`;
-  assert(html.includes(`rel="canonical" href="${canonical}"`), `${path} has no slashless canonical`);
-  assert(
-    html.includes(`rel="alternate" type="text/markdown" href="${canonical}.md"`),
-    `${path} has no Markdown alternate`,
-  );
-  assert(html.includes("https://github.com/soyaos/cloud-recipes"), `${path} has no runnable source link`);
-  assert(markdown.includes("qualityGates"), `${path}.md has no machine-verifiable quality contract`);
-  assert(markdown.includes(`Canonical HTML: ${canonical}`), `${path}.md has no canonical source pointer`);
-  assert(
-    read(`${locale}/docs.html`).includes(`href="/${locale}/docs/cloud-recipes/wechat-skill-research"`),
-    `${locale}/docs does not expose the Cloud Recipe`,
-  );
+  for (const slug of [
+    "wechat-skill-research",
+    "dependency-upgrade-advisor",
+    "multilingual-release-notes",
+  ]) {
+    const path = `${locale}/docs/cloud-recipes/${slug}`;
+    const html = read(`${path}.html`);
+    const markdown = read(`${path}.md`);
+    const canonical = `https://soyaos.ai/${path}`;
+    assert(html.includes(`rel="canonical" href="${canonical}"`), `${path} has no slashless canonical`);
+    assert(
+      html.includes(`rel="alternate" type="text/markdown" href="${canonical}.md"`),
+      `${path} has no Markdown alternate`,
+    );
+    assert(html.includes("https://github.com/soyaos/cloud-recipes"), `${path} has no runnable source link`);
+    if (slug === "wechat-skill-research") {
+      assert(markdown.includes("qualityGates"), `${path}.md has no machine-verifiable quality contract`);
+    }
+    assert(markdown.includes(`Canonical HTML: ${canonical}`), `${path}.md has no canonical source pointer`);
+    assert(
+      read(`${locale}/docs.html`).includes(`href="/${locale}/docs/cloud-recipes/${slug}"`),
+      `${locale}/docs does not expose Cloud Recipe ${slug}`,
+    );
+  }
 }
 
 function markdownFiles(directory) {

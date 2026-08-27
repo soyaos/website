@@ -35,6 +35,8 @@ export const sidebar: SidebarSection[] = [
     category: "cloud-recipes",
     entries: [
       { slug: "cloud-recipes/wechat-skill-research" },
+      { slug: "cloud-recipes/dependency-upgrade-advisor" },
+      { slug: "cloud-recipes/multilingual-release-notes" },
     ],
   },
   {
