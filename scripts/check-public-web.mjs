@@ -23,6 +23,17 @@ const expectedDocSlugs = [
   "http-api",
 ];
 const expectedPublicPairs = locales.length * (editorialPaths.length + expectedDocSlugs.length);
+const opaqueKeyMarkers = {
+  zh: ["不透明字符串", "不要解析"],
+  "zh-hant": ["不透明字串", "不要解析"],
+  en: ["opaque string", "do not parse"],
+};
+const forbiddenKeyFormats = [
+  "<key_id>",
+  "&lt;key_id&gt;",
+  "sk-soya-<key_id>.<secret>",
+  "sk-soya-&lt;key_id&gt;.&lt;secret&gt;",
+];
 
 function read(relativePath) {
   return readFileSync(new URL(relativePath, root), "utf8");
@@ -77,6 +88,14 @@ for (const locale of locales) {
   assert(html.includes("https://api.soyaos.ai/v1/chat/completions"), `${path} has no production Cloud call`);
   assert(markdown.includes("soya:starter"), `${path}.md has no starter scenario`);
   assert(markdown.includes(`Canonical HTML: ${canonical}`), `${path}.md has no canonical source pointer`);
+  for (const marker of opaqueKeyMarkers[locale]) {
+    assert(html.includes(marker), `${path} does not describe the API key as opaque: missing ${marker}`);
+    assert(markdown.includes(marker), `${path}.md does not describe the API key as opaque: missing ${marker}`);
+  }
+  for (const forbidden of forbiddenKeyFormats) {
+    assert(!html.includes(forbidden), `${path} exposes a parseable API key format: ${forbidden}`);
+    assert(!markdown.includes(forbidden), `${path}.md exposes a parseable API key format: ${forbidden}`);
+  }
   assert(
     read(`${locale}/docs.html`).includes(`href="/${locale}/docs/cloud-quickstart"`),
     `${locale}/docs does not expose the Cloud quickstart`,

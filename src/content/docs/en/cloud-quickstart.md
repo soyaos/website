@@ -31,11 +31,7 @@ If GitHub authorization returns you to the sign-in page, make sure your browser 
 
 Open [API keys](https://developer.soyaos.ai/en/api-keys) and create a key named `cloud-quickstart`.
 
-The complete key is displayed once and looks like this:
-
-```text
-sk-soya-<key_id>.<secret>
-```
+The complete key is displayed once. Treat it as an opaque string: do not parse, validate, or depend on its prefix, length, or internal structure.
 
 Save it in a password manager immediately. Do not put the key in source code, screenshots, chat messages, or an `.env` template. You can revoke it from the same page when you no longer need it.
 

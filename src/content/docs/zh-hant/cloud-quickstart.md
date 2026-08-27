@@ -31,11 +31,7 @@ category: getting-started
 
 進入 [API 金鑰](https://developer.soyaos.ai/zh-hant/api-keys)，建立一個名為 `cloud-quickstart` 的 Key。
 
-完整 Key 只顯示一次，格式類似：
-
-```text
-sk-soya-<key_id>.<secret>
-```
+完整 Key 只顯示一次。請把它視為不透明字串；不要解析、驗證或依賴它的前綴、長度與內部結構。
 
 立即儲存到密碼管理器。不要把 Key 放進原始碼、截圖、聊天訊息或 `.env` 範本；教學完成後不再使用時，可以回到同一頁撤銷。
 
