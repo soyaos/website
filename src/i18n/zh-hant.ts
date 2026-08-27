@@ -283,6 +283,7 @@ export const zhHant = {
     editOnGitHub: "在 GitHub 上編輯本頁",
     sidebarCategories: {
       "getting-started": "入門",
+      "cloud-recipes": "Cloud 最佳實務",
       concepts: "概念",
       guides: "實戰",
       reference: "參考",

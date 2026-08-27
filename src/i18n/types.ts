@@ -156,6 +156,7 @@ export interface Dictionary {
     editOnGitHub: string;
     sidebarCategories: {
       "getting-started": string;
+      "cloud-recipes": string;
       concepts: string;
       guides: string;
       reference: string;

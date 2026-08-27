@@ -21,6 +21,7 @@ const expectedDocSlugs = [
   "soyapack-v0",
   "cli-v0",
   "http-api",
+  "cloud-recipes/wechat-skill-research",
 ];
 const expectedPublicPairs = locales.length * (editorialPaths.length + expectedDocSlugs.length);
 const opaqueKeyMarkers = {
@@ -60,6 +61,25 @@ for (const locale of locales) {
       `${markdownPath} has no canonical source pointer`,
     );
   }
+}
+
+for (const locale of locales) {
+  const path = `${locale}/docs/cloud-recipes/wechat-skill-research`;
+  const html = read(`${path}.html`);
+  const markdown = read(`${path}.md`);
+  const canonical = `https://soyaos.ai/${path}`;
+  assert(html.includes(`rel="canonical" href="${canonical}"`), `${path} has no slashless canonical`);
+  assert(
+    html.includes(`rel="alternate" type="text/markdown" href="${canonical}.md"`),
+    `${path} has no Markdown alternate`,
+  );
+  assert(html.includes("https://github.com/soyaos/cloud-recipes"), `${path} has no runnable source link`);
+  assert(markdown.includes("qualityGates"), `${path}.md has no machine-verifiable quality contract`);
+  assert(markdown.includes(`Canonical HTML: ${canonical}`), `${path}.md has no canonical source pointer`);
+  assert(
+    read(`${locale}/docs.html`).includes(`href="/${locale}/docs/cloud-recipes/wechat-skill-research"`),
+    `${locale}/docs does not expose the Cloud Recipe`,
+  );
 }
 
 function markdownFiles(directory) {

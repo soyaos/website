@@ -16,7 +16,7 @@ const docs = defineCollection({
     title: z.string(),
     description: z.string(),
     order: z.number(),
-    category: z.enum(["getting-started", "concepts", "guides", "reference"]),
+    category: z.enum(["getting-started", "cloud-recipes", "concepts", "guides", "reference"]),
   }),
 });
 

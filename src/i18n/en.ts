@@ -283,6 +283,7 @@ export const en = {
     editOnGitHub: "Edit this page on GitHub",
     sidebarCategories: {
       "getting-started": "Getting started",
+      "cloud-recipes": "Cloud recipes",
       concepts: "Concepts",
       guides: "Guides",
       reference: "Reference",

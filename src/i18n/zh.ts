@@ -283,6 +283,7 @@ export const zh = {
     editOnGitHub: "在 GitHub 上编辑本页",
     sidebarCategories: {
       "getting-started": "入门",
+      "cloud-recipes": "Cloud 最佳实践",
       concepts: "概念",
       guides: "实战",
       reference: "参考",
