@@ -7,6 +7,8 @@ category: guides
 
 This is the `cluster` edition recipe: one VPS hosts a Moon, Comets attach from your LAN or VPC, and SoyaPacks live in an S3-compatible bucket. About 30 minutes if you've got the prerequisites ready, plus DNS propagation time.
 
+> Planned guide: `cluster` is not available in the current alpha release. Use the [Solo quickstart](/en/docs/quickstart) for a runnable preview.
+
 ## Prerequisites
 
 - A VPS with public IPv4 / IPv6 (any cloud, 2 vCPU / 4 GB RAM is enough for a small team).
@@ -17,25 +19,11 @@ This is the `cluster` edition recipe: one VPS hosts a Moon, Comets attach from y
 
 ## 1. Install on the VPS
 
-Pick one:
-
-```bash
-# Homebrew (Linuxbrew)
-brew tap soyaos/soyaos && brew install soyaos
-
-# One-line installer
-curl -L https://soyaos.ai/install | sh
-
-# Docker (recommended for repeatable upgrades)
-docker pull soyaos/soyaos:0.1.0
-```
-
-Confirm:
-
-```bash
-$ soyaos version
-soyaos 0.1.0 (...)
-```
+This cluster guide describes a future release. The current alpha release only
+supports Solo mode; the Homebrew formula cannot install yet, and the old
+one-line installer returns 404. Do not use the remaining cluster steps with
+`v0.1.0-alpha.3`. For a working local preview, follow the
+[Solo quickstart](/en/docs/quickstart).
 
 ## 2. Provision state
 
@@ -172,7 +160,7 @@ If you see `{"reply":"hi"}` come back, you're done.
 
 **Backups.** Postgres + the S3 bucket together fully describe a Moon. A nightly `pg_dump` plus the bucket lifecycle policy (versioned, 30-day retention) is enough.
 
-**Upgrades.** `brew upgrade soyaos` or `docker pull soyaos/soyaos:0.2.0`, then restart the service. Schema migrations run on start.
+**Upgrades.** Cluster upgrade instructions will be added when this edition is released.
 
 **Monitoring.** The Moon exposes Prometheus metrics at `/metrics` (auth-gated). Key SLIs:
 

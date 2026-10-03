@@ -7,6 +7,8 @@ category: guides
 
 `cluster` 版本的具体玩法：一台 VPS 跑 Moon，Comet 从你的 LAN 或 VPC 接入，SoyaPack 放在一个 S3 兼容存储里。前置准备好的话约 30 分钟，加上 DNS 生效时间。
 
+> 规划中的指南：当前 alpha 版本尚不支持 `cluster`。如需实际试用，请参阅 [Solo 本地快速上手](/zh/docs/quickstart)。
+
 ## 前置
 
 - 一台有公网 IPv4 / IPv6 的 VPS（任意云，2 vCPU / 4 GB 够小团队用）。
@@ -17,25 +19,10 @@ category: guides
 
 ## 1. VPS 上安装
 
-任选一种：
-
-```bash
-# Homebrew（Linuxbrew）
-brew tap soyaos/soyaos && brew install soyaos
-
-# 一行脚本
-curl -L https://soyaos.ai/install | sh
-
-# Docker（可重复升级的首选）
-docker pull soyaos/soyaos:0.1.0
-```
-
-确认：
-
-```bash
-$ soyaos version
-soyaos 0.1.0 (...)
-```
+本篇 cluster 指南面向后续版本。当前 alpha 版本只支持 Solo；Homebrew
+formula 暂时无法完成安装，旧的一行脚本也返回 404。请勿将下文的 cluster
+步骤用于 `v0.1.0-alpha.3`。如需试用当前版本，请参阅
+[Solo 本地快速上手](/zh/docs/quickstart)。
 
 ## 2. 准备状态后端
 
@@ -172,7 +159,7 @@ curl https://moon.example.com/v1/chat/completions \
 
 **备份。** Postgres + S3 桶一起，就完整描述了一个 Moon。每晚 `pg_dump` 加桶的生命周期策略（带版本、30 天保留）足够。
 
-**升级。** `brew upgrade soyaos` 或 `docker pull soyaos/soyaos:0.2.0`，重启服务。schema 迁移在启动时跑。
+**升级。** Cluster 版本发布后会补充升级说明。
 
 **监控。** Moon 在 `/metrics`（鉴权后）暴露 Prometheus 指标。关键 SLI：
 
