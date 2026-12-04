@@ -9,12 +9,20 @@ Run Moon on a Mac mini with one executable. Local and LAN access work without a 
 
 ## Start Moon
 
-Download the macOS binary from the [SoyaOS release](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6). Use `soya-darwin-arm64` for Apple silicon or `soya-darwin-amd64` for Intel. On Apple silicon, run the following in the download directory.
+Run these commands in an empty directory. They detect Apple silicon or Intel, download the matching binary from the [SoyaOS release](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6), and start Moon.
 
 ```sh
-mv soya-darwin-arm64 soya
-chmod +x soya
-./soya moon start
+(
+  case "$(uname -m)" in
+    arm64) asset=soya-darwin-arm64 ;;
+    x86_64) asset=soya-darwin-amd64 ;;
+    *) printf '%s\n' 'Unsupported chip architecture' >&2; exit 1 ;;
+  esac
+
+  curl -fL --retry 3 "https://github.com/soyaos/soyaos/releases/download/v0.1.0-alpha.6/$asset" -o soya &&
+    chmod +x soya &&
+    ./soya moon start
+)
 ```
 
 Open [local Studio](http://127.0.0.1:7474/) and enter the admin key shown in the terminal. For trusted LAN access, start Moon with your Mac mini's private IP, for example `./soya moon start --listen 192.168.1.20:7474`. From another device, open `http://192.168.1.20:7474/` and use the same key.

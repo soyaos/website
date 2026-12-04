@@ -9,12 +9,20 @@ category: guides
 
 ## 在本机启动
 
-从 [SoyaOS 发布页](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6) 下载对应的 macOS 文件。Apple 芯片用 `soya-darwin-arm64`，Intel 芯片用 `soya-darwin-amd64`。以 Apple 芯片为例，在下载目录运行：
+在空目录中运行以下命令。脚本会识别 Apple 芯片或 Intel 芯片，从 [SoyaOS 发布页](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6) 下载对应的可执行文件并启动 Moon。
 
 ```sh
-mv soya-darwin-arm64 soya
-chmod +x soya
-./soya moon start
+(
+  case "$(uname -m)" in
+    arm64) asset=soya-darwin-arm64 ;;
+    x86_64) asset=soya-darwin-amd64 ;;
+    *) printf '%s\n' '不支持的芯片架构' >&2; exit 1 ;;
+  esac
+
+  curl -fL --retry 3 "https://github.com/soyaos/soyaos/releases/download/v0.1.0-alpha.6/$asset" -o soya &&
+    chmod +x soya &&
+    ./soya moon start
+)
 ```
 
 打开 [本机 Studio](http://127.0.0.1:7474/)，填入启动终端显示的 Moon 管理密钥。默认仅本机可访问。

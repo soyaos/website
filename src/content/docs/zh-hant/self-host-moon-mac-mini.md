@@ -9,12 +9,20 @@ category: guides
 
 ## 啟動 Moon
 
-從 [SoyaOS 發行頁](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6) 下載 macOS 執行檔。Apple 晶片使用 `soya-darwin-arm64`，Intel 晶片使用 `soya-darwin-amd64`。以下以 Apple 晶片為例。
+在空目錄中執行以下指令。指令會辨識 Apple 晶片或 Intel 晶片，從 [SoyaOS 發行頁](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6) 下載對應的執行檔並啟動 Moon。
 
 ```sh
-mv soya-darwin-arm64 soya
-chmod +x soya
-./soya moon start
+(
+  case "$(uname -m)" in
+    arm64) asset=soya-darwin-arm64 ;;
+    x86_64) asset=soya-darwin-amd64 ;;
+    *) printf '%s\n' '不支援的晶片架構' >&2; exit 1 ;;
+  esac
+
+  curl -fL --retry 3 "https://github.com/soyaos/soyaos/releases/download/v0.1.0-alpha.6/$asset" -o soya &&
+    chmod +x soya &&
+    ./soya moon start
+)
 ```
 
 開啟 [本機 Studio](http://127.0.0.1:7474/)，輸入終端機顯示的 Moon 管理金鑰。若要讓可信任區域網路的裝置連線，請指定 Mac mini 的私有 IP，例如 `./soya moon start --listen 192.168.1.20:7474`。其他裝置可開啟 `http://192.168.1.20:7474/` 並輸入相同金鑰。
