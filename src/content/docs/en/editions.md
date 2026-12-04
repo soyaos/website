@@ -8,7 +8,7 @@ category: getting-started
 The SoyaOS *edition* describes where the control plane and workloads run and who operates them. Solo uses the local binary. Cloud v0.2.0 is a live hosted text-Agent service consumed through the Developer Portal and OpenAI-compatible API. The other editions remain roadmap items.
 
 ```bash
-soyaos start --edition solo      # current local entry point
+soya start                     # current local entry point
 ```
 
 ## The matrix
@@ -49,7 +49,7 @@ Planet, Moon and Comet collapse into a single process on your machine. No regist
 
 ### `cluster` — one Planet you run, Comets you scale
 
-The default shape for an early-stage engineering team. One small VPS hosts the Planet; Comet workers attach via `soyaos join`. SoyaPack registry lives on any S3-compatible bucket.
+The default shape for an early-stage engineering team. One small VPS hosts the Planet; Comet workers attach via `soya join`. SoyaPack registry lives on any S3-compatible bucket.
 
 - **State**: Postgres (recommended) or SQLite for tiny teams.
 - **Auth**: shared org token at first, OIDC once you outgrow it.
@@ -81,7 +81,7 @@ Ship the same binary into a sealed network. Update via signed offline bundles. T
 
 ## Switching editions
 
-There is no separate install — `soyaos` is the same binary. Switching is a config flag change. Migrations between editions are designed to be **non-destructive**: SoyaPacks, capability allowlists and Scope events round-trip.
+There is no separate install — `soya` is the same binary. Switching is a config flag change. Migrations between editions are designed to be **non-destructive**: SoyaPacks, capability allowlists and Scope events round-trip.
 
 | From       | To           | What changes                                                              |
 | ---------- | ------------ | ------------------------------------------------------------------------- |
@@ -95,11 +95,11 @@ A concrete `solo` → `cluster` cutover looks like:
 
 ```bash
 # On your VPS:
-soyaos start --edition cluster --bind 0.0.0.0:8443 --state postgres://...
+soya start --edition cluster --bind 0.0.0.0:8443 --state postgres://...
 
 # On your laptop, where solo was running:
-soyaos pack push hello                                # publish SoyaPacks to the new Planet
-soyaos join --moon https://moon.example.com --token <invite>
+soya pack push hello                                # publish SoyaPacks to the new Planet
+soya join --moon https://moon.example.com --token <invite>
 ```
 
 ## What stays the same across editions

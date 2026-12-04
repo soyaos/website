@@ -89,7 +89,7 @@ Mint a strong `SOYAOS_ORG_TOKEN` once: `openssl rand -hex 32`.
 ```bash
 sudo SOYAOS_POSTGRES_DSN=… R2_ACCESS_KEY=… R2_SECRET_KEY=… \
   ANTHROPIC_API_KEY=… OPENAI_API_KEY=… SOYAOS_ORG_TOKEN=… \
-  soyaos start --edition cluster --config /etc/soyaos/moon.yaml
+  soya start --edition cluster --config /etc/soyaos/moon.yaml
 ```
 
 You should see:
@@ -114,7 +114,7 @@ After=network-online.target
 [Service]
 User=soyaos
 EnvironmentFile=/etc/soyaos/moon.env
-ExecStart=/usr/local/bin/soyaos start --edition cluster --config /etc/soyaos/moon.yaml
+ExecStart=/usr/local/bin/soya start --edition cluster --config /etc/soyaos/moon.yaml
 Restart=always
 RestartSec=5
 
@@ -128,11 +128,11 @@ On each Comet host (laptops, intranet boxes, VPC nodes):
 
 ```bash
 # On the Moon — mint a single-use invite token:
-soyaos --config /etc/soyaos/moon.yaml auth keys create --kind comet-invite
+soya --config /etc/soyaos/moon.yaml auth keys create --kind comet-invite
 # → comet-invite_018f3a...
 
 # On the Comet host:
-soyaos join \
+soya join \
   --moon  https://moon.example.com \
   --token comet-invite_018f3a...
 ```
@@ -146,11 +146,11 @@ A Comet can attach to a specific pool with `--pool gpu` (useful when you have GP
 From a dev machine:
 
 ```bash
-soyaos auth login --moon https://moon.example.com    # browser-based
-soyaos pack push hello                                # publishes to the Moon's registry
+soya auth login --moon https://moon.example.com    # browser-based
+soya pack push hello                                # publishes to the Moon's registry
 
 curl https://moon.example.com/v1/chat/completions \
-  -H "Authorization: Bearer $(soyaos auth keys list --moon https://moon.example.com --first)" \
+  -H "Authorization: Bearer $(soya auth keys list --moon https://moon.example.com --first)" \
   -d '{"model":"soya:hello","messages":[{"role":"user","content":"hi"}]}'
 ```
 

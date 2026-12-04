@@ -88,7 +88,7 @@ upstreams:
 ```bash
 sudo SOYAOS_POSTGRES_DSN=… R2_ACCESS_KEY=… R2_SECRET_KEY=… \
   ANTHROPIC_API_KEY=… OPENAI_API_KEY=… SOYAOS_ORG_TOKEN=… \
-  soyaos start --edition cluster --config /etc/soyaos/moon.yaml
+  soya start --edition cluster --config /etc/soyaos/moon.yaml
 ```
 
 预期看到：
@@ -113,7 +113,7 @@ After=network-online.target
 [Service]
 User=soyaos
 EnvironmentFile=/etc/soyaos/moon.env
-ExecStart=/usr/local/bin/soyaos start --edition cluster --config /etc/soyaos/moon.yaml
+ExecStart=/usr/local/bin/soya start --edition cluster --config /etc/soyaos/moon.yaml
 Restart=always
 RestartSec=5
 
@@ -127,11 +127,11 @@ WantedBy=multi-user.target
 
 ```bash
 # 在 Moon 上签发一次性 invite token：
-soyaos --config /etc/soyaos/moon.yaml auth keys create --kind comet-invite
+soya --config /etc/soyaos/moon.yaml auth keys create --kind comet-invite
 # → comet-invite_018f3a...
 
 # 在 Comet 主机上：
-soyaos join \
+soya join \
   --moon  https://moon.example.com \
   --token comet-invite_018f3a...
 ```
@@ -145,11 +145,11 @@ Comet 可以加入特定池：`--pool gpu`（GPU + CPU 混跑时用）。池在 
 从开发机：
 
 ```bash
-soyaos auth login --moon https://moon.example.com    # 浏览器登录
-soyaos pack push hello                                # 发布到 Moon 仓库
+soya auth login --moon https://moon.example.com    # 浏览器登录
+soya pack push hello                                # 发布到 Moon 仓库
 
 curl https://moon.example.com/v1/chat/completions \
-  -H "Authorization: Bearer $(soyaos auth keys list --moon https://moon.example.com --first)" \
+  -H "Authorization: Bearer $(soya auth keys list --moon https://moon.example.com --first)" \
   -d '{"model":"soya:hello","messages":[{"role":"user","content":"hi"}]}'
 ```
 

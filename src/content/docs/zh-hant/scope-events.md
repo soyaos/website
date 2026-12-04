@@ -56,7 +56,7 @@ SoyaOS 裡每次 Agent 執行都會發出一串 **Scope 事件**——按順序�
 ### CLI 裡
 
 ```bash
-soyaos --json run hello --input @hello.json | jq -c .
+soya --json run hello --input @hello.json | jq -c .
 ```
 
 管道接 `jq`、`vector`、任意行式工具。輸出是換行分隔的 JSON("NDJSON")。
@@ -83,7 +83,7 @@ webhooks:
 ### 長訂閱
 
 ```bash
-soyaos scope tail --tenant acme --filter 'kind == "run_completed"' --since 5m
+soya scope tail --tenant acme --filter 'kind == "run_completed"' --since 5m
 ```
 
 排障級 tail。「剛才跑了什麼、為什麼」時用。先打 Moon 的環形緩衝(每租戶最近約 1 萬條事件),再串流收新事件。

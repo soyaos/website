@@ -68,8 +68,10 @@ const whys = dict.home.why.list;
             <span class="soya-eyebrow">{dict.home.quickstart.label}</span>
             <span class="font-mono text-[11px] text-soya-mute/70">{dict.home.quickstart.pathLabel}</span>
           </div>
-          <pre class="soya-code"><code><span class="prompt">$</span>curl -L https://soyaos.ai/install | sh
-<span class="prompt">$</span>soyaos start
+          <pre class="soya-code"><code><span class="prompt">$</span>git clone https://github.com/soyaos/soyaos.git
+<span class="prompt">$</span>cd soyaos
+<span class="prompt">$</span>make build
+<span class="prompt">$</span>./bin/soya start
 <span class="comment">{dict.home.quickstart.comment1}</span>
 <span class="comment">{dict.home.quickstart.comment2}</span></code></pre>
           <p class="mt-4 text-[13px] leading-relaxed text-soya-mute">

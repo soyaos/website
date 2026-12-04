@@ -89,15 +89,15 @@ When the Comet detects a capability violation (network, fs, exec):
 In CI:
 
 ```bash
-$ soyaos pack lint . --strict
+$ soya pack lint . --strict
 err   capabilities.egress declares `api.openai.com:443` but tools.fetch uses `api.anthropic.com:443`
 1 error · 0 warnings
 ```
 
 ## Tooling support
 
-- `soyaos pack validate .` — checks the manifest's shape.
-- `soyaos pack lint .` — checks coherence between `capabilities`, `tools`, and `examples`.
-- `soyaos pack lint . --strict` — fails on wildcard hosts, missing examples for declared capabilities, and `determinism_tier` mismatches.
+- `soya pack validate .` — checks the manifest's shape.
+- `soya pack lint .` — checks coherence between `capabilities`, `tools`, and `examples`.
+- `soya pack lint . --strict` — fails on wildcard hosts, missing examples for declared capabilities, and `determinism_tier` mismatches.
 
 See [SoyaPack v0 manifest](../reference/soyapack-v0.md) for the manifest schema, and [Scope events](./scope-events.md) for the event envelope.

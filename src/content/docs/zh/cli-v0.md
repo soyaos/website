@@ -1,11 +1,11 @@
 ---
 title: CLI v0 参考
-description: soyaos 二进制在 v0 暴露的所有命令，含示例输出。
+description: soya 二进制在 v0 暴露的所有命令，含示例输出。
 order: 2
 category: reference
 ---
 
-`soyaos` 二进制在 v0 暴露下列命令。每个命令在 v0 内稳定——参数只可**新增**、绝不删除。退出码也稳定（见文末表）。
+`soya` 二进制在 v0 暴露下列命令。每个命令在 v0 内稳定——参数只可**新增**、绝不删除。退出码也稳定（见文末表）。
 
 ## 全局参数
 
@@ -19,13 +19,13 @@ category: reference
 
 环境变量覆盖配置文件；参数覆盖环境变量。最常用的几个：`SOYAOS_LOG_LEVEL`、`SOYAOS_CONFIG`、`SOYAOS_PROFILE`。
 
-## `soyaos version`
+## `soya version`
 
 打印版本、commit、构建日期，以及 SoyaPack-v0 schema 版本。
 
 ```bash
-$ soyaos version
-soyaos 0.1.0 (commit 4a9b2c7, built 2026-05-14)
+$ soya version
+soya 0.1.0 (commit 4a9b2c7, built 2026-05-14)
   schema: soyapack v0.1.0
   runtime: linux/amd64
 ```
@@ -33,11 +33,11 @@ soyaos 0.1.0 (commit 4a9b2c7, built 2026-05-14)
 JSON 模式（CI 里方便）：
 
 ```bash
-$ soyaos --json version
+$ soya --json version
 {"version":"0.1.0","commit":"4a9b2c7","built":"2026-05-14T08:11:43Z","schema":"v0.1.0","runtime":"linux/amd64"}
 ```
 
-## `soyaos pack`
+## `soya pack`
 
 本地创建、校验、运行 SoyaPack 包。
 
@@ -53,12 +53,12 @@ $ soyaos --json version
 示例：脚手架 → 校验 → 运行：
 
 ```bash
-$ soyaos pack init hello --template echo
+$ soya pack init hello --template echo
 ✓ wrote hello/soyapack.yaml
 ✓ wrote hello/prompts/reply.md
 ✓ wrote hello/examples/hello.json
 
-$ soyaos pack validate hello
+$ soya pack validate hello
 ✓ apiVersion ok
 ✓ kind=Agent ok
 ✓ capabilities.egress empty（显式写 `egress: []` 让意图清晰）
@@ -71,22 +71,22 @@ ok · 0 errors, 0 warnings
 `pack lint` 更严：它会对「声明的输入字段没有对应样例」「能力比样例覆盖范围更宽」之类的情况告警：
 
 ```bash
-$ soyaos pack lint hello
+$ soya pack lint hello
 warn  examples 覆盖了 2 个输入变体中的 1 个——给 `topic=null` 加一个 fixture
 warn  capabilities.egress 列了 `api.openai.com`，但没有 example 调用它
 2 warnings · 用 --strict 让警告失败
 ```
 
-## `soyaos run`
+## `soya run`
 
 ```
-soyaos run <pack-dir> --input <json|@file>
+soya run <pack-dir> --input <json|@file>
 ```
 
 在本地 Comet 沙箱里运行一个 SoyaPack。带 `--json` 时把 Scope 事件以 JSON 形式吐到 stdout；否则渲染紧凑的进度 UI。
 
 ```bash
-$ soyaos run hello --input '{"text":"hi"}'
+$ soya run hello --input '{"text":"hi"}'
 ▶ hello @0.1.0 · 1 stage · capabilities: none
   reply  ████████████  0.8s
 ✓ run_018f3a · ok in 0.81s
@@ -96,7 +96,7 @@ $ soyaos run hello --input '{"text":"hi"}'
 JSON 模式按行输出一连串 Scope 事件，以 `run_completed` 结尾：
 
 ```bash
-$ soyaos --json run hello --input '{"text":"hi"}'
+$ soya --json run hello --input '{"text":"hi"}'
 {"kind":"run_started","run_id":"run_018f3a","pack":"hello@0.1.0","ts":"…"}
 {"kind":"stage_started","stage":"reply","ts":"…"}
 {"kind":"stage_completed","stage":"reply","artifacts":["reply.v1"],"ts":"…"}
@@ -109,39 +109,39 @@ $ soyaos --json run hello --input '{"text":"hi"}'
 - `--timeout 30s` —— 30 秒后强制结束。
 - `--cache-mode <off|read|write|rw>` —— 单次运行覆盖 Comet 缓存策略。
 
-## `soyaos serve`
+## `soya serve`
 
 ```
-soyaos serve --role <comet|moon|planet>
+soya serve --role <comet|moon|planet>
 ```
 
-以指定角色启一个常驻节点。可以传多个 `--role`——`--role moon --role comet` 是 `cluster` 版本的默认组合。`serve` 一般通过 `soyaos start --edition <name>` 隐式调用；只有需要非标准角色组合时才直接用。
+以指定角色启一个常驻节点。可以传多个 `--role`——`--role moon --role comet` 是 `cluster` 版本的默认组合。`serve` 一般通过 `soya start --edition <name>` 隐式调用；只有需要非标准角色组合时才直接用。
 
 ```bash
-$ soyaos serve --role moon --bind 0.0.0.0:8443 --state postgres://…
+$ soya serve --role moon --bind 0.0.0.0:8443 --state postgres://…
 ▶ Moon listening on 0.0.0.0:8443
 ▶ Registry backend: s3://soya-packs/
 ▶ Scope broker: ws://0.0.0.0:8444
 ▶ ready in 312ms
 ```
 
-## `soyaos start`
+## `soya start`
 
 `serve` 的便捷封装——按 edition 自动挑 `--role` 组合。
 
 ```
-soyaos start --edition <solo|cluster|cloud|hybrid|ent-cloud|ent-private>
+soya start --edition <solo|cluster|cloud|hybrid|ent-cloud|ent-private>
 ```
 
 ```bash
-$ soyaos start --edition solo
+$ soya start --edition solo
 ▶ solo: planet+moon+comet 折叠为同一进程
 ▶ 监听 127.0.0.1:7474（用 --bind 修改）
 ▶ Web UI: http://127.0.0.1:7474/
 ready · 把 127.0.0.1:7474/v1 粘到任意 OpenAI 兼容客户端即可
 ```
 
-## `soyaos auth`
+## `soya auth`
 
 | 子命令                      | 用途                                            |
 | --------------------------- | ----------------------------------------------- |
@@ -153,16 +153,16 @@ ready · 把 127.0.0.1:7474/v1 粘到任意 OpenAI 兼容客户端即可
 | `auth keys revoke <id>`     | 吊销一个 API Key。                              |
 
 ```bash
-$ soyaos auth whoami
+$ soya auth whoami
 user@example.com · moon.example.com · role=admin · 2 keys
 ```
 
-## `soyaos join`
+## `soya join`
 
 作为 Comet 加入一个已存在的 Moon：
 
 ```bash
-$ soyaos join --moon https://moon.example.com --token <invite>
+$ soya join --moon https://moon.example.com --token <invite>
 ▶ 已验证 Moon 身份（planet=planet.soyaos.ai）
 ▶ 注册为 comet cmt-a3f1 · pool=default
 ▶ 能力已接受：egress[api.openai.com:443], fs.read[/workdir], fs.write[/workdir/out]
@@ -171,24 +171,24 @@ ready · 等待任务
 
 invite token 一次性、15 分钟过期。在 Moon 端用 `auth keys create --kind comet-invite` 签发。
 
-## `soyaos pull` / `soyaos push`
+## `soya pull` / `soya push`
 
 在 Moon 之间镜像 SoyaPack（staging → prod 推上线时常用）：
 
 ```bash
-$ soyaos pull --moon https://stage.example.com soya:compo@1.4.0
-$ soyaos push --moon https://prod.example.com  soya:compo@1.4.0
+$ soya pull --moon https://stage.example.com soya:compo@1.4.0
+$ soya push --moon https://prod.example.com  soya:compo@1.4.0
 ```
 
-## `soyaos config`
+## `soya config`
 
 读写当前生效的配置：
 
 ```bash
-$ soyaos config get default.moon
+$ soya config get default.moon
 moon: https://moon.example.com
 
-$ soyaos config set default.moon https://newmoon.example.com
+$ soya config set default.moon https://newmoon.example.com
 ```
 
 ## 退出码
@@ -211,23 +211,23 @@ $ soyaos config set default.moon https://newmoon.example.com
 **本地试一份包再 push 到 staging**：
 
 ```bash
-soyaos pack validate .
-soyaos pack lint . --strict
-soyaos run . --input @examples/hello.json
-soyaos pack push hello --moon https://stage.example.com
+soya pack validate .
+soya pack lint . --strict
+soya run . --input @examples/hello.json
+soya pack push hello --moon https://stage.example.com
 ```
 
 **把一个新版本推到生产**：
 
 ```bash
-soyaos pull --moon https://stage.example.com soya:compo@1.4.0
-soyaos push --moon https://prod.example.com  soya:compo@1.4.0
-soyaos auth keys list --moon https://prod.example.com    # 兜底确认现有 Key 还能用
+soya pull --moon https://stage.example.com soya:compo@1.4.0
+soya push --moon https://prod.example.com  soya:compo@1.4.0
+soya auth keys list --moon https://prod.example.com    # 兜底确认现有 Key 还能用
 ```
 
 **排查一个失败运行**：
 
 ```bash
-soyaos run . --input @failed-input.json --log-level debug --json | tee run.log
-soyaos --json run . --input @failed-input.json | jq 'select(.kind == "tool_called")'
+soya run . --input @failed-input.json --log-level debug --json | tee run.log
+soya --json run . --input @failed-input.json | jq 'select(.kind == "tool_called")'
 ```

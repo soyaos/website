@@ -12,7 +12,7 @@ A SoyaPack you ran locally is fine for development; one you publish to a Moon se
 One-time setup per developer or per release pipeline:
 
 ```bash
-soyaos auth signkey create --name "chzealot-2026" --algorithm ed25519
+soya auth signkey create --name "chzealot-2026" --algorithm ed25519
 # → wrote ~/.config/soyaos/signing-keys/chzealot-2026.{priv,pub}
 # → fingerprint: SHA256:N5bA…
 ```
@@ -24,7 +24,7 @@ To use the same key in CI, store the contents of the `.priv` file as a secret an
 ## 2. Register the public key with the Moon
 
 ```bash
-soyaos auth signkey publish \
+soya auth signkey publish \
   --moon https://moon.example.com \
   --name "chzealot-2026"
 # → registered as keyset entry sk_018f3a, status=pending review
@@ -33,14 +33,14 @@ soyaos auth signkey publish \
 By default newly published signing keys are **pending review** — an admin on the Moon has to approve them before the Moon will accept signed packs from that key. For solo / single-tenant setups, the same person is admin and approves their own key:
 
 ```bash
-soyaos auth signkey approve sk_018f3a --moon https://moon.example.com
+soya auth signkey approve sk_018f3a --moon https://moon.example.com
 ```
 
 ## 3. Sign the pack
 
 ```bash
 cd research-summarizer
-soyaos pack sign . --key chzealot-2026
+soya pack sign . --key chzealot-2026
 # ✓ canonicalized manifest (SHA256: 8d2c…)
 # ✓ hashed prompt files, templates, examples
 # ✓ signed bundle (Ed25519, key=chzealot-2026, fingerprint=N5bA…)
@@ -59,7 +59,7 @@ This file is committed to git alongside the manifest. **Don't gitignore it** —
 ## 4. Push to the Moon
 
 ```bash
-soyaos pack push . --moon https://stage.example.com
+soya pack push . --moon https://stage.example.com
 # ✓ verified signature against published keyset (sk_018f3a, approved)
 # ✓ uploaded bundle 5.2 MB
 # → published as soya:research-summarizer@0.1.0 (immutable)
@@ -85,7 +85,7 @@ version: 0.1.1
 To retire a version (without deleting — deletion is never allowed in v0):
 
 ```bash
-soyaos pack deprecate soya:research-summarizer@0.1.0 \
+soya pack deprecate soya:research-summarizer@0.1.0 \
   --reason "buggy summary on long inputs" \
   --moon https://stage.example.com
 ```
@@ -97,8 +97,8 @@ Deprecated packs return `410 Gone` for new runs but stay queryable in the audit 
 The promotion flow uses `pull` + `push` between Moons:
 
 ```bash
-soyaos pull --moon https://stage.example.com soya:research-summarizer@0.1.0
-soyaos push --moon https://prod.example.com  soya:research-summarizer@0.1.0
+soya pull --moon https://stage.example.com soya:research-summarizer@0.1.0
+soya push --moon https://prod.example.com  soya:research-summarizer@0.1.0
 ```
 
 The signature travels with the pack. Prod's Moon verifies it against prod's own keyset — which is a deliberate trust boundary. You can't just because stage trusted a key trust it in prod automatically; the public key has to be `signkey publish`ed and approved on prod too.
@@ -121,7 +121,7 @@ For every published version, the Moon stores:
 You can query it any time:
 
 ```bash
-soyaos pack audit soya:research-summarizer@0.1.0 --moon https://prod.example.com
+soya pack audit soya:research-summarizer@0.1.0 --moon https://prod.example.com
 # pack         soya:research-summarizer@0.1.0
 # published    2026-05-14T08:11:43Z by chzealot
 # signed_by    chzealot-2026 (SHA256:N5bA…)  status=approved
@@ -138,22 +138,22 @@ Keys should rotate at least annually. The pattern:
 
 ```bash
 # Mint the new key:
-soyaos auth signkey create --name "chzealot-2027" --algorithm ed25519
-soyaos auth signkey publish --moon https://prod.example.com --name "chzealot-2027"
+soya auth signkey create --name "chzealot-2027" --algorithm ed25519
+soya auth signkey publish --moon https://prod.example.com --name "chzealot-2027"
 # Admin approves the new key.
 
 # Sign upcoming releases with the new key:
-soyaos pack sign . --key chzealot-2027
+soya pack sign . --key chzealot-2027
 
 # Optionally retire the old key (existing packs stay verifiable, no new pushes):
-soyaos auth signkey retire chzealot-2026 --moon https://prod.example.com
+soya auth signkey retire chzealot-2026 --moon https://prod.example.com
 ```
 
 Existing packs signed with the retired key keep working — `retire` only refuses *new* pushes signed by it.
 
 ## What's coming in v1
 
-- `soyaos pack sign --transparency-log https://…` — write the signature to a public, append-only log (Sigstore-style).
+- `soya pack sign --transparency-log https://…` — write the signature to a public, append-only log (Sigstore-style).
 - `signed_by: required` in `soyapack.yaml` for packs that compose other packs — so a `soya:reviewer` can require its `soya:fact-checker` dependency be signed by a specific keyset.
 - Hardware-backed signing via PKCS#11 / WebAuthn.
 

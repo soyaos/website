@@ -19,7 +19,7 @@ Five minutes if you copy-paste; 30 if you also internalize the *why* for each pi
 ## 1. Scaffold
 
 ```bash
-soyaos pack init research-summarizer --template chat
+soya pack init research-summarizer --template chat
 cd research-summarizer
 ```
 
@@ -164,10 +164,12 @@ Notice:
 
 ## 6. Validate, lint, run
 
+The example below shows the planned v0 fixture workflow. The current CLI implements `soya pack validate`. Fixture linting and direct runs from JSON fixtures are planned.
+
 ```bash
-soyaos pack validate .
-soyaos pack lint . --strict
-soyaos run . --input @examples/short_blog.json
+soya pack validate .
+soya pack lint . --strict
+soya run . --input @examples/short_blog.json
 ```
 
 If everything's wired right:
@@ -191,24 +193,24 @@ If everything's wired right:
 
 ## 7. Iterate quickly
 
-`soyaos run --watch .` re-runs the pack whenever you touch a prompt file. Combine with `--json | jq` to live-watch the Scope events:
+`soya run --watch .` re-runs the pack whenever you touch a prompt file. Combine with `--json | jq` to live-watch the Scope events:
 
 ```bash
-soyaos --json run . --input @examples/short_blog.json --watch | \
+soya --json run . --input @examples/short_blog.json --watch | \
   jq -c 'select(.kind == "llm_response") | {tokens: .completion_tokens, stage}'
 ```
 
 ## 8. Ship it
 
 ```bash
-soyaos pack push . --moon https://stage.example.com
+soya pack push . --moon https://stage.example.com
 ```
 
 Then point a client at `stage.example.com/v1` and use `model: soya:research-summarizer`. When you're happy, mirror to prod:
 
 ```bash
-soyaos pull --moon https://stage.example.com soya:research-summarizer@0.1.0
-soyaos push --moon https://prod.example.com  soya:research-summarizer@0.1.0
+soya pull --moon https://stage.example.com soya:research-summarizer@0.1.0
+soya push --moon https://prod.example.com  soya:research-summarizer@0.1.0
 ```
 
 ## Where to read more

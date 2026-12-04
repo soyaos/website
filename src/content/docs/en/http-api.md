@@ -19,7 +19,7 @@ For `solo` (laptop) deployments: `http://127.0.0.1:7474/v1`.
 
 ## Authentication
 
-`Authorization: Bearer <api_key>`. Mint keys with `soyaos auth keys create`.
+`Authorization: Bearer <api_key>`. Mint keys with `soya auth keys create`.
 
 Solo: no auth required. The Moon refuses any non-loopback bind on `solo` to keep this honest.
 
@@ -76,7 +76,7 @@ OpenAI-compatible chat completions. The body shape matches OpenAI almost exactly
 }
 ```
 
-The `content` is the Agent's final artifact JSON — same thing you'd see at the bottom of `soyaos run`. Clients that just want plain text can configure the Agent to emit a string artifact.
+The `content` is the Agent's final artifact JSON — same thing you'd see at the bottom of `soya run`. Clients that just want plain text can configure the Agent to emit a string artifact.
 
 ### Response (streaming, `stream: true`)
 
@@ -156,7 +156,7 @@ Use this for "what really happened on run X" investigation. The same events that
 
 ## `POST /v1/packs` (push)
 
-Used by `soyaos pack push`. Multipart body containing the canonicalized bundle plus the `.soya/signature.json`. The Moon verifies the signature, allocates an immutable version slot, returns:
+Used by `soya pack push`. Multipart body containing the canonicalized bundle plus the `.soya/signature.json`. The Moon verifies the signature, allocates an immutable version slot, returns:
 
 ```json
 {

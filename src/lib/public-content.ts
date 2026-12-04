@@ -11,12 +11,12 @@ export const storyMeta = [
 
 export type EditionStatus = "alpha" | "stable" | "planned";
 export const editionMeta: Array<{ name: string; cli: string; entry: string; status: EditionStatus }> = [
-  { name: "Solo", cli: "solo", entry: "soyaos start --edition solo", status: "alpha" },
-  { name: "Cluster", cli: "cluster", entry: "soyaos start --edition cluster", status: "planned" },
+  { name: "Solo", cli: "solo", entry: "soya start", status: "alpha" },
+  { name: "Cluster", cli: "cluster", entry: "soya start --edition cluster", status: "planned" },
   { name: "Cloud", cli: "cloud", entry: "developer.soyaos.ai", status: "stable" },
-  { name: "Hybrid", cli: "hybrid", entry: "soyaos start --edition hybrid", status: "planned" },
-  { name: "Enterprise Cloud", cli: "ent-cloud", entry: "soyaos start --edition ent-cloud", status: "planned" },
-  { name: "Enterprise Private", cli: "ent-private", entry: "soyaos start --edition ent-private", status: "planned" },
+  { name: "Hybrid", cli: "hybrid", entry: "soya start --edition hybrid", status: "planned" },
+  { name: "Enterprise Cloud", cli: "ent-cloud", entry: "soya start --edition ent-cloud", status: "planned" },
+  { name: "Enterprise Private", cli: "ent-private", entry: "soya start --edition ent-private", status: "planned" },
 ];
 
 export type MarketingPage = "home" | "editions" | "pricing";
@@ -40,7 +40,7 @@ function homeMarkdown(locale: Locale): string {
   return [
     `# ${dict.home.hero.titleLine1} ${dict.home.hero.titleLine2}`,
     dict.home.hero.subtitle,
-    `## ${dict.home.quickstart.label}\n\n\`\`\`sh\ncurl -L https://soyaos.ai/install | sh\nsoyaos start\n\`\`\`\n\n${dict.home.quickstart.caption}`,
+    `## ${dict.home.quickstart.label}\n\n\`\`\`sh\ngit clone https://github.com/soyaos/soyaos.git\ncd soyaos\nmake build\n./bin/soya start\n\`\`\`\n\n${dict.home.quickstart.caption}`,
     `## ${dict.home.stories.title}\n\n${dict.home.stories.intro}\n\n${storySections}`,
     `## ${dict.home.why.title}\n\n${dict.home.why.intro}\n\n${whySections}`,
     `## ${dict.home.closing.title}\n\n${dict.home.closing.body}`,

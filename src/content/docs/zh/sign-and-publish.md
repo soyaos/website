@@ -12,7 +12,7 @@ category: guides
 每个开发者或每条发布管线一次性配：
 
 ```bash
-soyaos auth signkey create --name "chzealot-2026" --algorithm ed25519
+soya auth signkey create --name "chzealot-2026" --algorithm ed25519
 # → wrote ~/.config/soyaos/signing-keys/chzealot-2026.{priv,pub}
 # → fingerprint: SHA256:N5bA…
 ```
@@ -24,7 +24,7 @@ CI 里用同一把 Key：把 `.priv` 文件的内容存为 secret，workflow 里
 ## 2. 把公钥注册到 Moon
 
 ```bash
-soyaos auth signkey publish \
+soya auth signkey publish \
   --moon https://moon.example.com \
   --name "chzealot-2026"
 # → registered as keyset entry sk_018f3a, status=pending review
@@ -33,14 +33,14 @@ soyaos auth signkey publish \
 新发布的签名 Key 默认**待审核**——Moon 上的管理员要先批准，Moon 才会接受这把 Key 签的包。Solo / 单租户场景下，本人即是管理员，自己批自己：
 
 ```bash
-soyaos auth signkey approve sk_018f3a --moon https://moon.example.com
+soya auth signkey approve sk_018f3a --moon https://moon.example.com
 ```
 
 ## 3. 签包
 
 ```bash
 cd research-summarizer
-soyaos pack sign . --key chzealot-2026
+soya pack sign . --key chzealot-2026
 # ✓ canonicalized manifest (SHA256: 8d2c…)
 # ✓ hashed prompt files, templates, examples
 # ✓ signed bundle (Ed25519, key=chzealot-2026, fingerprint=N5bA…)
@@ -59,7 +59,7 @@ soyaos pack sign . --key chzealot-2026
 ## 4. push 到 Moon
 
 ```bash
-soyaos pack push . --moon https://stage.example.com
+soya pack push . --moon https://stage.example.com
 # ✓ verified signature against published keyset (sk_018f3a, approved)
 # ✓ uploaded bundle 5.2 MB
 # → published as soya:research-summarizer@0.1.0 (immutable)
@@ -85,7 +85,7 @@ version: 0.1.1
 下线一个版本（**不**删除——v0 永不允许删除）：
 
 ```bash
-soyaos pack deprecate soya:research-summarizer@0.1.0 \
+soya pack deprecate soya:research-summarizer@0.1.0 \
   --reason "长输入下摘要有 bug" \
   --moon https://stage.example.com
 ```
@@ -97,8 +97,8 @@ soyaos pack deprecate soya:research-summarizer@0.1.0 \
 晋升流程在 Moon 之间用 `pull` + `push`：
 
 ```bash
-soyaos pull --moon https://stage.example.com soya:research-summarizer@0.1.0
-soyaos push --moon https://prod.example.com  soya:research-summarizer@0.1.0
+soya pull --moon https://stage.example.com soya:research-summarizer@0.1.0
+soya push --moon https://prod.example.com  soya:research-summarizer@0.1.0
 ```
 
 签名随包一起走。生产 Moon 用自己的 keyset 验签——这是一道有意的信任边界。stage 信任的 Key 不会自动在生产被信任；公钥必须在生产那边也 `signkey publish` 并审批。
@@ -121,7 +121,7 @@ soyaos push --moon https://prod.example.com  soya:research-summarizer@0.1.0
 随时查：
 
 ```bash
-soyaos pack audit soya:research-summarizer@0.1.0 --moon https://prod.example.com
+soya pack audit soya:research-summarizer@0.1.0 --moon https://prod.example.com
 # pack         soya:research-summarizer@0.1.0
 # published    2026-05-14T08:11:43Z by chzealot
 # signed_by    chzealot-2026 (SHA256:N5bA…)  status=approved
@@ -138,22 +138,22 @@ Key 至少每年轮换一次。模式：
 
 ```bash
 # 签一把新 Key：
-soyaos auth signkey create --name "chzealot-2027" --algorithm ed25519
-soyaos auth signkey publish --moon https://prod.example.com --name "chzealot-2027"
+soya auth signkey create --name "chzealot-2027" --algorithm ed25519
+soya auth signkey publish --moon https://prod.example.com --name "chzealot-2027"
 # 管理员批新 Key。
 
 # 后续 release 用新 Key 签：
-soyaos pack sign . --key chzealot-2027
+soya pack sign . --key chzealot-2027
 
 # 可选地退役老 Key（现有包仍可验，但不再接受新 push）：
-soyaos auth signkey retire chzealot-2026 --moon https://prod.example.com
+soya auth signkey retire chzealot-2026 --moon https://prod.example.com
 ```
 
 老 Key 签过的包继续生效——`retire` 只拒绝**新**的 push。
 
 ## v1 会加什么
 
-- `soyaos pack sign --transparency-log https://…` ——把签名写进公开、追加式日志（Sigstore 风格）。
+- `soya pack sign --transparency-log https://…` ——把签名写进公开、追加式日志（Sigstore 风格）。
 - `soyapack.yaml` 里 `signed_by: required` ——给组合其他包的包用，让 `soya:reviewer` 可以要求依赖的 `soya:fact-checker` 必须是某 keyset 签的。
 - 通过 PKCS#11 / WebAuthn 做硬件支持的签名。
 

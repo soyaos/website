@@ -8,7 +8,7 @@ category: getting-started
 SoyaOS 的*版本*描述控制面与工作负载跑在哪里、由谁运维。Solo 使用本地二进制；Cloud v0.2.0 是已经上线的托管文本 Agent 服务，通过开发者门户和 OpenAI 兼容 API 使用。其他版本仍属于路线图。
 
 ```bash
-soyaos start --edition solo      # 当前本地运行入口
+soya start                     # 当前本地运行入口
 ```
 
 ## 矩阵
@@ -49,7 +49,7 @@ Planet、Moon、Comet 折叠成机器上的单一进程。无注册中心、无�
 
 ### `cluster` — 一个你跑的 Planet + 你扩的 Comet
 
-创业期工程团队的默认形态。一台小 VPS 跑 Planet；Comet 工作节点用 `soyaos join` 接入。SoyaPack 清单仓库放在任意 S3 兼容存储。
+创业期工程团队的默认形态。一台小 VPS 跑 Planet；Comet 工作节点用 `soya join` 接入。SoyaPack 清单仓库放在任意 S3 兼容存储。
 
 - **状态存储**：Postgres（推荐），小团队也可用 SQLite。
 - **鉴权**：初期共享组织 token，长大后切 OIDC。
@@ -81,7 +81,7 @@ Cloud v0.2.0 已正式发布。打开 [Cloud 快速上手](/zh/docs/cloud-quicks
 
 ## 切换版本
 
-没有「另装一份」这种事——`soyaos` 是同一份二进制。切换只是改一个配置参数。版本间迁移设计为**非破坏性**：SoyaPack、能力白名单、Scope 事件都能 round-trip。
+没有「另装一份」这种事——`soya` 是同一份二进制。切换只是改一个配置参数。版本间迁移设计为**非破坏性**：SoyaPack、能力白名单、Scope 事件都能 round-trip。
 
 | 从           | 到           | 变了什么                                                             |
 | ------------ | ------------ | -------------------------------------------------------------------- |
@@ -95,11 +95,11 @@ Cloud v0.2.0 已正式发布。打开 [Cloud 快速上手](/zh/docs/cloud-quicks
 
 ```bash
 # 在你的 VPS 上：
-soyaos start --edition cluster --bind 0.0.0.0:8443 --state postgres://...
+soya start --edition cluster --bind 0.0.0.0:8443 --state postgres://...
 
 # 在你之前跑 solo 的笔记本上：
-soyaos pack push hello                                # 把 SoyaPack 发布到新 Planet
-soyaos join --moon https://moon.example.com --token <invite>
+soya pack push hello                                # 把 SoyaPack 发布到新 Planet
+soya join --moon https://moon.example.com --token <invite>
 ```
 
 ## 跨版本不变的东西

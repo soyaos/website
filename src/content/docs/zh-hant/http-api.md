@@ -19,7 +19,7 @@ https://moon.example.com/v1
 
 ## 鑑權
 
-`Authorization: Bearer <api_key>`。用 `soyaos auth keys create` 簽發。
+`Authorization: Bearer <api_key>`。用 `soya auth keys create` 簽發。
 
 Solo 不需要鑑權。`solo` 上 Moon 拒絕任何非 loopback 綁定,保證這一點不被破壞。
 
@@ -76,7 +76,7 @@ OpenAI 相容的 chat completions。請求體形狀幾乎和 OpenAI 一樣;SoyaO
 }
 ```
 
-`content` 就是 Agent 的最終產物 JSON——跟 `soyaos run` 最後一列看到的是同一個東西。只想要純文本的客戶端可以把 Agent 設定成產出字串產物。
+`content` 就是 Agent 的最終產物 JSON——跟 `soya run` 最後一列看到的是同一個東西。只想要純文本的客戶端可以把 Agent 設定成產出字串產物。
 
 ### 回應(串流,`stream: true`)
 
@@ -156,7 +156,7 @@ curl -H "Authorization: Bearer $KEY" \
 
 ## `POST /v1/packs`(push)
 
-`soyaos pack push` 用的端點。Multipart body 含規範化 bundle + `.soya/signature.json`。Moon 驗簽、配置不可變版本槽位、回傳:
+`soya pack push` 用的端點。Multipart body 含規範化 bundle + `.soya/signature.json`。Moon 驗簽、配置不可變版本槽位、回傳:
 
 ```json
 {

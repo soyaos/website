@@ -19,7 +19,7 @@ category: guides
 ## 1. 鷹架
 
 ```bash
-soyaos pack init research-summarizer --template chat
+soya pack init research-summarizer --template chat
 cd research-summarizer
 ```
 
@@ -162,10 +162,12 @@ outputs:
 
 ## 6. 校驗、lint、執行
 
+以下是 v0 規劃中的範例流程。目前 CLI 已提供 `soya pack validate`，範例 lint 和直接執行 JSON fixture 仍在規劃中。
+
 ```bash
-soyaos pack validate .
-soyaos pack lint . --strict
-soyaos run . --input @examples/short_blog.json
+soya pack validate .
+soya pack lint . --strict
+soya run . --input @examples/short_blog.json
 ```
 
 接通了的話:
@@ -189,24 +191,24 @@ soyaos run . --input @examples/short_blog.json
 
 ## 7. 快速迭代
 
-`soyaos run --watch .` 在你改 prompt 檔案時自動重跑。搭配 `--json | jq` 即時看 Scope 事件:
+`soya run --watch .` 在你改 prompt 檔案時自動重跑。搭配 `--json | jq` 即時看 Scope 事件:
 
 ```bash
-soyaos --json run . --input @examples/short_blog.json --watch | \
+soya --json run . --input @examples/short_blog.json --watch | \
   jq -c 'select(.kind == "llm_response") | {tokens: .completion_tokens, stage}'
 ```
 
 ## 8. ship
 
 ```bash
-soyaos pack push . --moon https://stage.example.com
+soya pack push . --moon https://stage.example.com
 ```
 
 把客戶端指向 `stage.example.com/v1`,`model: soya:research-summarizer`。滿意後鏡像到生產:
 
 ```bash
-soyaos pull --moon https://stage.example.com soya:research-summarizer@0.1.0
-soyaos push --moon https://prod.example.com  soya:research-summarizer@0.1.0
+soya pull --moon https://stage.example.com soya:research-summarizer@0.1.0
+soya push --moon https://prod.example.com  soya:research-summarizer@0.1.0
 ```
 
 ## 想看更多

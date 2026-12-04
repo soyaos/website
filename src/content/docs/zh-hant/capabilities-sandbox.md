@@ -89,15 +89,15 @@ Comet 偵測到能力越界(網路、fs、exec)時:
 CI 裡:
 
 ```bash
-$ soyaos pack lint . --strict
+$ soya pack lint . --strict
 err   capabilities.egress 宣告了 `api.openai.com:443` 但 tools.fetch 用的是 `api.anthropic.com:443`
 1 error · 0 warnings
 ```
 
 ## 工具支援
 
-- `soyaos pack validate .` ——校驗清單形狀。
-- `soyaos pack lint .` ——校驗 `capabilities`、`tools`、`examples` 之間的一致性。
-- `soyaos pack lint . --strict` ——萬用字元主機、宣告了但沒範例覆蓋的能力、`determinism_tier` 不比對,都失敗。
+- `soya pack validate .` ——校驗清單形狀。
+- `soya pack lint .` ——校驗 `capabilities`、`tools`、`examples` 之間的一致性。
+- `soya pack lint . --strict` ——萬用字元主機、宣告了但沒範例覆蓋的能力、`determinism_tier` 不比對,都失敗。
 
 清單 schema 見 [SoyaPack v0 清單](../reference/soyapack-v0.md);事件 envelope 見 [Scope 事件](./scope-events.md)。

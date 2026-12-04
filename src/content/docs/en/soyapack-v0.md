@@ -25,7 +25,7 @@ category: reference
 | `prompts`          | object   | for Agent kind     | Map of stage name → relative path to a prompt file.                                               |
 | `tools`            | object   | optional           | Map of tool name → declaration (built-in or external).                                            |
 | `templates`        | object   | optional           | Map of template name → `html/template` file path. Used by artifact renderers.                      |
-| `examples`         | object   | optional           | Map of example name → fixture file. Picked up by `soyaos pack lint`.                              |
+| `examples`         | object   | optional           | Map of example name → fixture file. Picked up by `soya pack lint`.                              |
 
 ## `capabilities`
 
@@ -138,7 +138,7 @@ Two prompt files (`prompts/extract.md`, `prompts/summarize.md`) live alongside t
 ## Validation
 
 ```bash
-soyaos pack validate .
+soya pack validate .
 ```
 
 The validator is the same code Comet runs at admission time. CI for [soyaos/skills](https://github.com/soyaos/skills) calls it on every PR.
@@ -146,7 +146,7 @@ The validator is the same code Comet runs at admission time. CI for [soyaos/skil
 For deeper checks (examples coverage, narrowness of capabilities) use:
 
 ```bash
-soyaos pack lint . --strict
+soya pack lint . --strict
 ```
 
 ## What's coming in v1?
@@ -155,7 +155,7 @@ v1 will **add** these fields (never remove or repurpose v0 ones):
 
 - `secrets:` — declared, named, env-bound secrets with rotation policies.
 - `sla:` — per-stage timeout / cost budget caps.
-- `signed_by:` — cryptographic provenance, paired with `soyaos pack sign`.
+- `signed_by:` — cryptographic provenance, paired with `soya pack sign`.
 - `compat:` — minimum runtime version, optional feature flags.
 
 v0 packs will keep working unchanged when v1 ships.

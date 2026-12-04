@@ -1,11 +1,11 @@
 ---
 title: CLI v0 reference
-description: Every verb the soyaos binary exposes in v0, with example output.
+description: Every verb the soya binary exposes in v0, with example output.
 order: 2
 category: reference
 ---
 
-The `soyaos` binary exposes the verbs below in v0. Each verb is stable within v0 — flags may be **added**, never removed. Exit codes are stable too (see the table at the end).
+The `soya` binary exposes the verbs below in v0. Each verb is stable within v0 — flags may be **added**, never removed. Exit codes are stable too (see the table at the end).
 
 ## Global flags
 
@@ -19,13 +19,13 @@ The `soyaos` binary exposes the verbs below in v0. Each verb is stable within v0
 
 Environment variables override the config file; flags override env vars. `SOYAOS_LOG_LEVEL`, `SOYAOS_CONFIG`, `SOYAOS_PROFILE` are the most commonly used ones.
 
-## `soyaos version`
+## `soya version`
 
 Print version, commit, build date, and the SoyaPack-v0 schema version.
 
 ```bash
-$ soyaos version
-soyaos 0.1.0 (commit 4a9b2c7, built 2026-05-14)
+$ soya version
+soya 0.1.0 (commit 4a9b2c7, built 2026-05-14)
   schema: soyapack v0.1.0
   runtime: linux/amd64
 ```
@@ -33,11 +33,11 @@ soyaos 0.1.0 (commit 4a9b2c7, built 2026-05-14)
 JSON mode (handy in CI):
 
 ```bash
-$ soyaos --json version
+$ soya --json version
 {"version":"0.1.0","commit":"4a9b2c7","built":"2026-05-14T08:11:43Z","schema":"v0.1.0","runtime":"linux/amd64"}
 ```
 
-## `soyaos pack`
+## `soya pack`
 
 Create, validate and run SoyaPack bundles locally.
 
@@ -53,12 +53,12 @@ Create, validate and run SoyaPack bundles locally.
 Example: scaffold + validate + run:
 
 ```bash
-$ soyaos pack init hello --template echo
+$ soya pack init hello --template echo
 ✓ wrote hello/soyapack.yaml
 ✓ wrote hello/prompts/reply.md
 ✓ wrote hello/examples/hello.json
 
-$ soyaos pack validate hello
+$ soya pack validate hello
 ✓ apiVersion ok
 ✓ kind=Agent ok
 ✓ capabilities.egress empty (declaring `egress: []` makes intent explicit)
@@ -71,22 +71,22 @@ ok · 0 errors, 0 warnings
 `pack lint` is stricter — it'll warn on things like missing examples for declared input fields, or capabilities wider than the example coverage justifies:
 
 ```bash
-$ soyaos pack lint hello
+$ soya pack lint hello
 warn  examples cover 1 of 2 input variants — add a fixture for `topic=null`
 warn  capabilities.egress lists `api.openai.com` but no example exercises it
 2 warnings · use --strict to fail on warnings
 ```
 
-## `soyaos run`
+## `soya run`
 
 ```
-soyaos run <pack-dir> --input <json|@file>
+soya run <pack-dir> --input <json|@file>
 ```
 
 Runs a SoyaPack in a local Comet sandbox. Streams Scope events to stdout when `--json` is set, otherwise renders a compact progress UI.
 
 ```bash
-$ soyaos run hello --input '{"text":"hi"}'
+$ soya run hello --input '{"text":"hi"}'
 ▶ hello @0.1.0 · 1 stage · capabilities: none
   reply  ████████████  0.8s
 ✓ run_018f3a · ok in 0.81s
@@ -96,7 +96,7 @@ $ soyaos run hello --input '{"text":"hi"}'
 JSON mode emits a stream of Scope events, one per line, ending in `run_completed`:
 
 ```bash
-$ soyaos --json run hello --input '{"text":"hi"}'
+$ soya --json run hello --input '{"text":"hi"}'
 {"kind":"run_started","run_id":"run_018f3a","pack":"hello@0.1.0","ts":"…"}
 {"kind":"stage_started","stage":"reply","ts":"…"}
 {"kind":"stage_completed","stage":"reply","artifacts":["reply.v1"],"ts":"…"}
@@ -109,39 +109,39 @@ Useful flags:
 - `--timeout 30s` — kill the run after 30s.
 - `--cache-mode <off|read|write|rw>` — override the Comet's cache for this run.
 
-## `soyaos serve`
+## `soya serve`
 
 ```
-soyaos serve --role <comet|moon|planet>
+soya serve --role <comet|moon|planet>
 ```
 
-Starts a long-lived node in the given role. Multiple `--role` flags are allowed — `--role moon --role comet` is the default for the `cluster` edition. `serve` is mostly used implicitly via `soyaos start --edition <name>`; reach for it directly only when you want a non-standard role mix.
+Starts a long-lived node in the given role. Multiple `--role` flags are allowed — `--role moon --role comet` is the default for the `cluster` edition. `serve` is mostly used implicitly via `soya start --edition <name>`; reach for it directly only when you want a non-standard role mix.
 
 ```bash
-$ soyaos serve --role moon --bind 0.0.0.0:8443 --state postgres://…
+$ soya serve --role moon --bind 0.0.0.0:8443 --state postgres://…
 ▶ Moon listening on 0.0.0.0:8443
 ▶ Registry backend: s3://soya-packs/
 ▶ Scope broker: ws://0.0.0.0:8444
 ▶ ready in 312ms
 ```
 
-## `soyaos start`
+## `soya start`
 
 Convenience wrapper around `serve` that picks the right `--role` set for the given edition.
 
 ```
-soyaos start --edition <solo|cluster|cloud|hybrid|ent-cloud|ent-private>
+soya start --edition <solo|cluster|cloud|hybrid|ent-cloud|ent-private>
 ```
 
 ```bash
-$ soyaos start --edition solo
+$ soya start --edition solo
 ▶ solo: planet+moon+comet collapsed into one process
 ▶ Listening on 127.0.0.1:7474 (set --bind to change)
 ▶ Web UI: http://127.0.0.1:7474/
 ready · paste 127.0.0.1:7474/v1 into any OpenAI-compatible client
 ```
 
-## `soyaos auth`
+## `soya auth`
 
 | Subcommand                  | Purpose                                        |
 | --------------------------- | ---------------------------------------------- |
@@ -153,16 +153,16 @@ ready · paste 127.0.0.1:7474/v1 into any OpenAI-compatible client
 | `auth keys revoke <id>`     | Revoke an API key.                             |
 
 ```bash
-$ soyaos auth whoami
+$ soya auth whoami
 user@example.com · moon.example.com · role=admin · 2 keys
 ```
 
-## `soyaos join`
+## `soya join`
 
 Join an existing Moon as a Comet:
 
 ```bash
-$ soyaos join --moon https://moon.example.com --token <invite>
+$ soya join --moon https://moon.example.com --token <invite>
 ▶ Verified Moon identity (planet=planet.soyaos.ai)
 ▶ Registered as comet cmt-a3f1 · pool=default
 ▶ Capabilities accepted: egress[api.openai.com:443], fs.read[/workdir], fs.write[/workdir/out]
@@ -171,24 +171,24 @@ ready · awaiting work
 
 The invite token is single-use and expires after 15 minutes. You can mint one with `auth keys create --kind comet-invite` on the Moon.
 
-## `soyaos pull` / `soyaos push`
+## `soya pull` / `soya push`
 
 Mirror SoyaPacks between Moons (useful when promoting from staging to prod):
 
 ```bash
-$ soyaos pull --moon https://stage.example.com soya:compo@1.4.0
-$ soyaos push --moon https://prod.example.com  soya:compo@1.4.0
+$ soya pull --moon https://stage.example.com soya:compo@1.4.0
+$ soya push --moon https://prod.example.com  soya:compo@1.4.0
 ```
 
-## `soyaos config`
+## `soya config`
 
 Print and edit the current effective config:
 
 ```bash
-$ soyaos config get default.moon
+$ soya config get default.moon
 moon: https://moon.example.com
 
-$ soyaos config set default.moon https://newmoon.example.com
+$ soya config set default.moon https://newmoon.example.com
 ```
 
 ## Exit codes
@@ -211,23 +211,23 @@ Exit codes are stable across the v0 series — you can script against them safel
 **Test a pack locally then push to staging**:
 
 ```bash
-soyaos pack validate .
-soyaos pack lint . --strict
-soyaos run . --input @examples/hello.json
-soyaos pack push hello --moon https://stage.example.com
+soya pack validate .
+soya pack lint . --strict
+soya run . --input @examples/hello.json
+soya pack push hello --moon https://stage.example.com
 ```
 
 **Roll out a new pack version to prod**:
 
 ```bash
-soyaos pull --moon https://stage.example.com soya:compo@1.4.0
-soyaos push --moon https://prod.example.com  soya:compo@1.4.0
-soyaos auth keys list --moon https://prod.example.com    # sanity-check existing keys still work
+soya pull --moon https://stage.example.com soya:compo@1.4.0
+soya push --moon https://prod.example.com  soya:compo@1.4.0
+soya auth keys list --moon https://prod.example.com    # sanity-check existing keys still work
 ```
 
 **Investigate a failing run**:
 
 ```bash
-soyaos run . --input @failed-input.json --log-level debug --json | tee run.log
-soyaos --json run . --input @failed-input.json | jq 'select(.kind == "tool_called")'
+soya run . --input @failed-input.json --log-level debug --json | tee run.log
+soya --json run . --input @failed-input.json | jq 'select(.kind == "tool_called")'
 ```

@@ -25,7 +25,7 @@ category: reference
 | `prompts`           | object   | Agent 类型必填     | stage 名 → 提示词文件相对路径。                                                      |
 | `tools`             | object   | 可选               | 工具名 → 声明（内置或外部）。                                                        |
 | `templates`         | object   | 可选               | 模板名 → `html/template` 文件路径。供产物渲染器使用。                                |
-| `examples`          | object   | 可选               | 样例名 → 测试用例文件。会被 `soyaos pack lint` 检测。                                |
+| `examples`          | object   | 可选               | 样例名 → 测试用例文件。会被 `soya pack lint` 检测。                                |
 
 ## `capabilities`
 
@@ -138,7 +138,7 @@ examples:
 ## 校验
 
 ```bash
-soyaos pack validate .
+soya pack validate .
 ```
 
 校验器就是 Comet 在准入时跑的同一份代码。[soyaos/skills](https://github.com/soyaos/skills) 的 CI 在每个 PR 上都会调用它。
@@ -146,7 +146,7 @@ soyaos pack validate .
 更深的检查（样例覆盖、能力收窄度）用：
 
 ```bash
-soyaos pack lint . --strict
+soya pack lint . --strict
 ```
 
 ## v1 会加什么？
@@ -155,7 +155,7 @@ v1 只**新增**这些字段（绝不移除或重新指定 v0 字段）：
 
 - `secrets:` ——具名、按 env 绑定、带轮换策略的秘密声明。
 - `sla:` ——每个阶段的超时 / 成本预算上限。
-- `signed_by:` ——加密溯源，配合 `soyaos pack sign`。
+- `signed_by:` ——加密溯源，配合 `soya pack sign`。
 - `compat:` ——最低 runtime 版本，可选 feature flag。
 
 v1 ship 时 v0 的包不用改任何东西。

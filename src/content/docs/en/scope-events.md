@@ -56,7 +56,7 @@ The core kinds, in roughly the order they appear in a healthy run:
 ### From the CLI
 
 ```bash
-soyaos --json run hello --input @hello.json | jq -c .
+soya --json run hello --input @hello.json | jq -c .
 ```
 
 Pipe to `jq`, `vector`, or any line-oriented tool. The output is newline-delimited JSON ("NDJSON").
@@ -83,7 +83,7 @@ webhooks:
 ### From a long-lived subscriber
 
 ```bash
-soyaos scope tail --tenant acme --filter 'kind == "run_completed"' --since 5m
+soya scope tail --tenant acme --filter 'kind == "run_completed"' --since 5m
 ```
 
 A diagnostic-grade tail. Useful for "what just ran and why" investigation. Reaches into the Moon's ring buffer (last ~10k events per tenant) and then streams new events as they arrive.
