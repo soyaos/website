@@ -67,6 +67,15 @@ for (const locale of locales) {
 }
 
 for (const locale of locales) {
+  const guidePath = `${locale}/docs/self-host-moon.html`;
+  const sidebar = read(guidePath).match(/<nav\b[^>]*aria-label="Docs navigation"[^>]*>(.*?)<\/nav>/s)?.[1];
+  assert(sidebar, `${guidePath} is missing its documentation sidebar`);
+  for (const slug of expectedDocSlugs) {
+    assert(sidebar.includes(`href="/${locale}/docs/${slug}"`), `${guidePath} sidebar is missing ${slug}`);
+  }
+}
+
+for (const locale of locales) {
   for (const slug of [
     "wechat-skill-research",
     "dependency-upgrade-advisor",

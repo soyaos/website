@@ -52,6 +52,7 @@ export const sidebar: SidebarSection[] = [
     entries: [
       { slug: "writing-an-agent" },
       { slug: "self-host-moon" },
+      { slug: "self-host-moon-mac-mini" },
       { slug: "sign-and-publish" },
     ],
   },
