@@ -43,7 +43,22 @@ category: guides
 2. 配置模型后输入一条测试消息，点击「试跑」。Moon 在 Mac mini 上调用已配置的模型。
 3. 点击「发布」。Agent 会加载到当前 Moon，也可以从本地 Studio 下载打包好的 `.spk`。
 
-试跑前，在启动 Moon 的 shell 配置 `SOYA_MODEL_API_KEY`，并按模型服务填写 `SOYA_MODEL_BASE_URL` 和 `SOYA_MODEL_DEFAULT`。保存草稿和打包不需要模型密钥。
+### 配置试跑模型
+
+先在启动 Moon 的终端按 Ctrl+C 停止进程，再在存放 `soya` 的目录运行下面的命令。示例使用 OpenAI。如果使用其他兼容服务，先将地址和模型名替换为该服务提供的值，再输入对应的密钥。
+
+保存草稿和打包不需要模型密钥。重启后，草稿和已发布的 Agent 会保留在原数据目录。
+
+
+```sh
+export SOYA_MODEL_BASE_URL='https://api.openai.com/v1'
+export SOYA_MODEL_DEFAULT='gpt-4o-mini'
+printf '%s ' '输入模型 API 密钥'
+IFS= read -rs SOYA_MODEL_API_KEY
+printf '\n'
+export SOYA_MODEL_API_KEY
+./soya moon start
+```
 
 ## 从外网打开 Studio
 

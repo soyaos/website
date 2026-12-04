@@ -29,7 +29,24 @@ Open [local Studio](http://127.0.0.1:7474/) and enter the admin key shown in the
 
 ## Create an agent
 
-Save a draft with a name, description, and system prompt. To preview it, set `SOYA_MODEL_API_KEY`, `SOYA_MODEL_BASE_URL`, and `SOYA_MODEL_DEFAULT` in the shell that starts Moon and provide a test message in Studio. Publishing loads the agent into Moon and makes its `.spk` available for download from local Studio.
+Save a draft with a name, description, and system prompt. Publishing loads the agent into Moon and makes its `.spk` available for download from local Studio.
+
+### Configure a model for preview
+
+Press Ctrl+C in the terminal that started Moon, then run the commands below from the directory containing `soya`. This example uses OpenAI. For another OpenAI-compatible provider, replace the base URL and model name before entering that provider’s API key.
+
+Saving and publishing drafts work without a model key. Drafts and published agents remain in your data directory after restart.
+
+
+```sh
+export SOYA_MODEL_BASE_URL='https://api.openai.com/v1'
+export SOYA_MODEL_DEFAULT='gpt-4o-mini'
+printf '%s ' 'Enter model API key'
+IFS= read -rs SOYA_MODEL_API_KEY
+printf '\n'
+export SOYA_MODEL_API_KEY
+./soya moon start
+```
 
 ## Connect remotely
 

@@ -31,7 +31,22 @@ category: guides
 
 在 Studio 填寫名稱、用途和系統提示詞，儲存草稿。如果已配置模型服務，可以用測試輸入試跑。發布後，Agent 會載入到目前的 Moon，也可從本機 Studio 下載 `.spk`。
 
-如需試跑，在啟動 Moon 的 shell 配置 `SOYA_MODEL_API_KEY`、`SOYA_MODEL_BASE_URL` 和 `SOYA_MODEL_DEFAULT`。儲存和打包不需要模型金鑰。
+### 設定試跑模型
+
+先在啟動 Moon 的終端機按 Ctrl+C 停止程序，再到存放 `soya` 的目錄執行以下指令。範例使用 OpenAI。如果使用其他相容服務，先替換網址和模型名稱，再輸入該服務的金鑰。
+
+儲存草稿和打包不需要模型金鑰。重新啟動後，草稿和已發布的 Agent 會保留在原資料目錄。
+
+
+```sh
+export SOYA_MODEL_BASE_URL='https://api.openai.com/v1'
+export SOYA_MODEL_DEFAULT='gpt-4o-mini'
+printf '%s ' '輸入模型 API 金鑰'
+IFS= read -rs SOYA_MODEL_API_KEY
+printf '\n'
+export SOYA_MODEL_API_KEY
+./soya moon start
+```
 
 ## 遠端連線
 
