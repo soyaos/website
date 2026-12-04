@@ -6,10 +6,11 @@ import worker from "../public/_worker.js";
 const root = new URL("../dist/", import.meta.url);
 const rootPath = fileURLToPath(root);
 const locales = ["zh", "zh-hant", "en"];
-const editorialPaths = ["", "/editions", "/pricing", "/docs"];
+const editorialPaths = ["", "/editions", "/pricing", "/studio", "/docs"];
 const expectedDocSlugs = [
   "quickstart",
   "cloud-quickstart",
+  "self-host-moon-mac-mini",
   "architecture",
   "editions",
   "capabilities-sandbox",

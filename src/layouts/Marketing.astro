@@ -146,11 +146,12 @@ const jsonLd = {
             >{dict.common.nav.alpha}</span
           >
         </LocaleLink>
-        <nav class="flex items-center gap-5 text-[14px] md:gap-7">
-          <LocaleLink href="/editions" locale={locale} class="soya-link">
+        <nav class="flex items-center gap-3 text-[14px] md:gap-7">
+          <LocaleLink href="/studio" locale={locale} class="soya-link whitespace-nowrap">Soya Studio</LocaleLink>
+          <LocaleLink href="/editions" locale={locale} class="soya-link hidden sm:inline">
             {dict.common.nav.editions}
           </LocaleLink>
-          <LocaleLink href="/pricing" locale={locale} class="soya-link">
+          <LocaleLink href="/pricing" locale={locale} class="soya-link hidden sm:inline">
             {dict.common.nav.pricing}
           </LocaleLink>
           <LocaleLink href="/docs" locale={locale} class="soya-link">

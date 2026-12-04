@@ -28,9 +28,9 @@ const DISCOVERY_CONTENT_TYPES = new Map([
   ["/sitemap.xml", "application/xml; charset=utf-8"],
   ["/llms.txt", "text/markdown; charset=utf-8"],
 ]);
-const LOCALIZABLE_PATH = /^\/(?:editions|pricing|docs(?:\/.*)?)\/?$/;
+const LOCALIZABLE_PATH = /^\/(?:editions|pricing|studio|docs(?:\/.*)?)\/?$/;
 const LOCALIZED_HTML_WITH_TRAILING_SLASH =
-  /^\/(?:zh|zh-hant|en)(?:\/(?:editions|pricing|docs(?:\/[^.]+)*))?\/$/;
+  /^\/(?:zh|zh-hant|en)(?:\/(?:editions|pricing|studio|docs(?:\/[^.]+)*))?\/$/;
 
 function mapToLocale(tag) {
   const lower = tag.toLowerCase().trim();

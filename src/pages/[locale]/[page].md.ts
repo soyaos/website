@@ -8,7 +8,7 @@ import {
   type MarketingPage,
 } from "../../lib/public-content";
 
-const PAGES = ["editions", "pricing", "docs"] as const;
+const PAGES = ["editions", "pricing", "studio", "docs"] as const;
 
 export function getStaticPaths() {
   return locales.flatMap((locale) =>

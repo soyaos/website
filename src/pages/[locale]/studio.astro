@@ -1,0 +1,28 @@
+---
+import Marketing from "../../layouts/Marketing.astro";
+import LocaleLink from "../../components/LocaleLink.astro";
+import { locales, type Locale } from "../../i18n/config";
+import { studioCopy } from "../../lib/public-content";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const copy = studioCopy[locale];
+---
+<Marketing locale={locale} title="Soya Studio" description={copy.description} path="/studio">
+  <section class="soya-hero-wash">
+    <div class="mx-auto max-w-4xl px-6 py-24">
+      <h1 class="text-5xl font-bold tracking-tight text-soya-ink md:text-7xl">Soya Studio</h1>
+      <p class="mt-5 text-lg text-soya-mute">{copy.description}</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a class="soya-btn-primary" href={`https://developer.soyaos.ai/${locale}/studio`}>{copy.cloud}</a>
+        <a class="soya-btn-ghost" href="http://127.0.0.1:7474/" target="_blank" rel="noopener noreferrer">{copy.local}</a>
+      </div>
+      <div class="mt-6">
+        <LocaleLink href="/docs/self-host-moon-mac-mini" locale={locale} class="soya-link">{copy.guide}</LocaleLink>
+      </div>
+    </div>
+  </section>
+</Marketing>
