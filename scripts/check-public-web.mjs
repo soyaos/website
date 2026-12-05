@@ -6,7 +6,7 @@ import worker from "../public/_worker.js";
 const root = new URL("../dist/", import.meta.url);
 const rootPath = fileURLToPath(root);
 const locales = ["zh", "zh-hant", "en"];
-const editorialPaths = ["", "/editions", "/pricing", "/studio", "/docs"];
+const editorialPaths = ["", "/editions", "/pricing", "/docs"];
 const expectedDocSlugs = [
   "quickstart",
   "cloud-quickstart",
@@ -217,6 +217,15 @@ for (const path of ["/en/", "/en/docs/", "/zh/docs/scope-events/"]) {
     canonical.headers.get("location") === `https://soyaos.ai${path.slice(0, -1)}?from=legacy`,
     `${path} has the wrong slashless location`,
   );
+}
+
+for (const locale of locales) {
+  const studio = `https://developer.soyaos.ai/${locale}/studio`;
+  assert(read(`${locale}.html`).includes(`href="${studio}"`), `${locale} navigation must link directly to Cloud Studio`);
+  const legacy = await worker.fetch(new Request(`https://soyaos.ai/${locale}/studio?from=legacy`), {
+    ASSETS: { fetch: async () => new Response("must not run") },
+  });
+  assert(legacy.status === 302 && legacy.headers.get("location") === `${studio}?from=legacy`, `${locale} Studio redirect is incorrect`);
 }
 
 console.log(`public discovery contract: ${expectedPublicPairs} HTML/Markdown pairs verified`);

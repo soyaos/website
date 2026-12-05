@@ -19,14 +19,7 @@ export const editionMeta: Array<{ name: string; cli: string; entry: string; stat
   { name: "Enterprise Private", cli: "ent-private", entry: "soya start --edition ent-private", status: "planned" },
 ];
 
-export type MarketingPage = "home" | "editions" | "pricing" | "studio";
-
-export const studioCopy = {
-  zh: { description: "创作、试跑和发布 Agent，管理你的 Moon 节点。", cloud: "打开 Cloud Studio", local: "打开本机 Studio", guide: "Mac mini 安装指南" },
-  "zh-hant": { description: "創作、試跑和發布 Agent，管理你的 Moon 節點。", cloud: "開啟 Cloud Studio", local: "開啟本機 Studio", guide: "Mac mini 安裝指南" },
-  en: { description: "Create, test, and publish agents on your Moon.", cloud: "Open Cloud Studio", local: "Open local Studio", guide: "Mac mini setup guide" },
-};
-
+export type MarketingPage = "home" | "editions" | "pricing";
 
 function sourceFooter(locale: Locale, path: string): string {
   return `\n\n---\n\nCanonical HTML: https://soyaos.ai/${locale}${path}`;
@@ -96,16 +89,6 @@ function pricingMarkdown(locale: Locale): string {
 export function marketingMarkdown(locale: Locale, page: MarketingPage): string {
   if (page === "home") return homeMarkdown(locale);
   if (page === "editions") return editionsMarkdown(locale);
-  if (page === "studio") {
-    const copy = studioCopy[locale];
-    return [
-      "# Soya Studio",
-      copy.description,
-      `- [${copy.cloud}](https://developer.soyaos.ai/${locale}/studio)`,
-      `- [${copy.local}](http://127.0.0.1:7474/)`,
-      `- [${copy.guide}](https://soyaos.ai/${locale}/docs/self-host-moon-mac-mini)`,
-    ].join("\n\n") + sourceFooter(locale, "/studio");
-  }
   return pricingMarkdown(locale);
 }
 

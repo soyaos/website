@@ -28,9 +28,9 @@ const DISCOVERY_CONTENT_TYPES = new Map([
   ["/sitemap.xml", "application/xml; charset=utf-8"],
   ["/llms.txt", "text/markdown; charset=utf-8"],
 ]);
-const LOCALIZABLE_PATH = /^\/(?:editions|pricing|studio|docs(?:\/.*)?)\/?$/;
+const LOCALIZABLE_PATH = /^\/(?:editions|pricing|docs(?:\/.*)?)\/?$/;
 const LOCALIZED_HTML_WITH_TRAILING_SLASH =
-  /^\/(?:zh|zh-hant|en)(?:\/(?:editions|pricing|studio|docs(?:\/[^.]+)*))?\/$/;
+  /^\/(?:zh|zh-hant|en)(?:\/(?:editions|pricing|docs(?:\/[^.]+)*))?\/$/;
 
 function mapToLocale(tag) {
   const lower = tag.toLowerCase().trim();
@@ -79,6 +79,12 @@ function pickLocale(acceptLanguage) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const studioPath = /^\/(?:((?:zh|zh-hant|en))\/)?studio(?:\/|\.md)?$/.exec(url.pathname);
+    if (studioPath) {
+      const locale = studioPath[1] ?? pickLocale(request.headers.get("accept-language"));
+      return Response.redirect(`https://developer.soyaos.ai/${locale}/studio${url.search}`, 302);
+    }
 
     // Only the bare root needs negotiation. Everything else (including
     // /<locale>/..., /assets/..., /favicon.svg, /_worker.js itself) is

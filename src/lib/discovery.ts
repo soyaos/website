@@ -2,7 +2,7 @@ import type { CollectionEntry } from "astro:content";
 import { localeBcp47, locales, type Locale } from "../i18n/config";
 
 const ORIGIN = "https://soyaos.ai";
-const MARKETING_PATHS = ["", "/editions", "/pricing", "/studio", "/docs"] as const;
+const MARKETING_PATHS = ["", "/editions", "/pricing", "/docs"] as const;
 
 function escapeXml(value: string): string {
   return value
