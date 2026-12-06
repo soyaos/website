@@ -221,7 +221,7 @@ for (const path of ["/en/", "/en/docs/", "/zh/docs/scope-events/"]) {
 
 for (const locale of locales) {
   const studio = `https://developer.soyaos.ai/${locale}/studio`;
-  assert(read(`${locale}.html`).includes(`href="${studio}"`), `${locale} navigation must link directly to Cloud Studio`);
+  assert(read(`${locale}.html`).includes(`href="https://developer.soyaos.ai/studio"`), `${locale} navigation must link directly to Cloud Studio`);
   const legacy = await worker.fetch(new Request(`https://soyaos.ai/${locale}/studio?from=legacy`), {
     ASSETS: { fetch: async () => new Response("must not run") },
   });

@@ -50,6 +50,6 @@ export SOYA_MODEL_API_KEY
 
 ## Connect remotely
 
-Sign in to [Cloud Studio](https://developer.soyaos.ai/en/studio) with GitHub and generate a pairing code. Paste the code into local Studio, then select the online Moon in Cloud Studio. Moon uses an outbound HTTPS connection and requires no public IP, custom DNS, or router port forwarding. Disconnect the node in Cloud Studio to revoke remote access.
+Sign in to [Cloud Studio](https://developer.soyaos.ai/studio) with GitHub and generate a pairing code. Paste the code into local Studio, then select the online Moon in Cloud Studio. Moon uses an outbound HTTPS connection and requires no public IP, custom DNS, or router port forwarding. Disconnect the node in Cloud Studio to revoke remote access.
 
 The default data directory is `~/.local/share/soyaos/moon`. To back it up, stop Moon and copy the entire directory. You don't need to install PocketBase, Postgres, or an S3 service separately.

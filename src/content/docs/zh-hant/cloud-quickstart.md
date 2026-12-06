@@ -29,7 +29,7 @@ category: getting-started
 
 ## 2. 建立 API Key
 
-進入 [API 金鑰](https://developer.soyaos.ai/zh-hant/api-keys)，建立一個名為 `cloud-quickstart` 的 Key。
+進入 [API 金鑰](https://developer.soyaos.ai/api-keys)，建立一個名為 `cloud-quickstart` 的 Key。
 
 完整 Key 只顯示一次。請把它視為不透明字串；不要解析、驗證或依賴它的前綴、長度與內部結構。
 
@@ -98,13 +98,13 @@ curl -i -sS https://api.soyaos.ai/v1/chat/completions \
 
 ## 5. 核對用量和 Trace
 
-開啟 [用量與 Trace](https://developer.soyaos.ai/zh-hant/usage)，把剛才的 `x-request-id` 貼到請求 ID 篩選欄。正常情況下，你會看到對應模型、狀態碼、耗時和 token 數。
+開啟 [用量與 Trace](https://developer.soyaos.ai/usage)，把剛才的 `x-request-id` 貼到請求 ID 篩選欄。正常情況下，你會看到對應模型、狀態碼、耗時和 token 數。
 
 Trace 中繼資料最多保留 24 小時。SoyaOS 預設不把 prompt 和 response 內文寫入 D1 或請求 Trace，但請求內文會傳送給代管模型完成推理，因此不要提交密碼、金鑰、受監管資料或需要指定資料駐留區域的內容。
 
 ## 不寫程式也可以先試
 
-想先確認帳號和 Key 是否正常，可以開啟[測試台](https://developer.soyaos.ai/zh-hant/playground)：貼上 Key、選擇 `soya:starter`、輸入同一段需求並執行。Portal 只會把 Key 傳送給 `api.soyaos.ai`，不會儲存它。
+想先確認帳號和 Key 是否正常，可以開啟[測試台](https://developer.soyaos.ai/playground)：貼上 Key、選擇 `soya:starter`、輸入同一段需求並執行。Portal 只會把 Key 傳送給 `api.soyaos.ai`，不會儲存它。
 
 測試台適合手動試驗；接入應用程式時仍應使用上面的 OpenAI 相容 API。
 
@@ -139,7 +139,7 @@ Cloud v0.2.0 目前免費、單區、best-effort、無 SLA。個人租戶的預�
 
 教學完成後，如果這個 Key 不會繼續用於開發：
 
-1. 回到 [API 金鑰](https://developer.soyaos.ai/zh-hant/api-keys)；
+1. 回到 [API 金鑰](https://developer.soyaos.ai/api-keys)；
 2. 撤銷 `cloud-quickstart`；
 3. 清除目前終端機變數：
 

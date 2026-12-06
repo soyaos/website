@@ -62,7 +62,7 @@ export SOYA_MODEL_API_KEY
 
 ## 从外网打开 Studio
 
-1. 打开 [Cloud Studio](https://developer.soyaos.ai/zh/studio)，使用 GitHub 登录。
+1. 打开 [Cloud Studio](https://developer.soyaos.ai/studio)，使用 GitHub 登录。
 2. 填写节点名称，获取一次性配对码。
 3. 把配对码粘贴到本地 Studio 的「远程访问」区域，点击「连接 Moon」。
 4. 在 Cloud Studio 选择在线节点即可编辑草稿、试跑和发布。

@@ -29,7 +29,7 @@ If GitHub authorization returns you to the sign-in page, make sure your browser 
 
 ## 2. Create an API key
 
-Open [API keys](https://developer.soyaos.ai/en/api-keys) and create a key named `cloud-quickstart`.
+Open [API keys](https://developer.soyaos.ai/api-keys) and create a key named `cloud-quickstart`.
 
 The complete key is displayed once. Treat it as an opaque string: do not parse, validate, or depend on its prefix, length, or internal structure.
 
@@ -98,13 +98,13 @@ The wording may change between calls, but the content must not be empty. Copy th
 
 ## 5. Verify usage and trace metadata
 
-Open [Usage and traces](https://developer.soyaos.ai/en/usage) and paste the `x-request-id` into the request ID filter. You should see the matching model, status code, duration, and token counts.
+Open [Usage and traces](https://developer.soyaos.ai/usage) and paste the `x-request-id` into the request ID filter. You should see the matching model, status code, duration, and token counts.
 
 Trace metadata is retained for up to 24 hours. SoyaOS does not persist prompt or response bodies in D1 or request traces by default, but request bodies are sent to the hosted model for inference. Do not submit passwords, keys, regulated data, or content that requires a guaranteed residency region.
 
 ## Try it without writing code
 
-To check your account and key before using the API, open the [Playground](https://developer.soyaos.ai/en/playground), paste the key, select `soya:starter`, enter the same requirement, and run it. The Portal sends the key only to `api.soyaos.ai` and does not save it.
+To check your account and key before using the API, open the [Playground](https://developer.soyaos.ai/playground), paste the key, select `soya:starter`, enter the same requirement, and run it. The Portal sends the key only to `api.soyaos.ai` and does not save it.
 
 The Playground is useful for manual experiments. Use the OpenAI-compatible API above when integrating an application.
 
@@ -139,7 +139,7 @@ Daily quotas reset at `00:00 UTC`. The current release does not support billing,
 
 If you will not keep using this key after the tutorial:
 
-1. Return to [API keys](https://developer.soyaos.ai/en/api-keys);
+1. Return to [API keys](https://developer.soyaos.ai/api-keys);
 2. Revoke `cloud-quickstart`;
 3. Clear the terminal variable:
 

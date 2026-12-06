@@ -50,6 +50,6 @@ export SOYA_MODEL_API_KEY
 
 ## 遠端連線
 
-登入 [Cloud Studio](https://developer.soyaos.ai/zh-hant/studio)，建立一次性配對碼。將代碼貼到本機 Studio，再回到 Cloud Studio 選擇在線的 Moon。Moon 主動建立出站 HTTPS 連線，無需公網 IP、自備 DNS 或路由器連接埠轉發。解除綁定會撤銷遠端存取。
+登入 [Cloud Studio](https://developer.soyaos.ai/studio)，建立一次性配對碼。將代碼貼到本機 Studio，再回到 Cloud Studio 選擇在線的 Moon。Moon 主動建立出站 HTTPS 連線，無需公網 IP、自備 DNS 或路由器連接埠轉發。解除綁定會撤銷遠端存取。
 
 本機資料預設放在 `~/.local/share/soyaos/moon`。備份時先停止 Moon，再複製整個資料目錄。這個模式不需要另行安裝 PocketBase、Postgres 或 S3。
