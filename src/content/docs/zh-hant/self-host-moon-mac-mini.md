@@ -9,7 +9,7 @@ category: guides
 
 ## 啟動 Moon
 
-在空目錄中執行以下指令。指令會辨識 Apple 晶片或 Intel 晶片，從 [SoyaOS 發行頁](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6) 下載對應的執行檔並啟動 Moon。
+在空目錄中執行以下指令。指令會辨識 Apple 晶片或 Intel 晶片，從 [SoyaOS 發行頁](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.7) 下載對應的執行檔並啟動 Moon。
 
 ```sh
 (
@@ -19,11 +19,14 @@ category: guides
     *) printf '%s\n' '不支援的晶片架構' >&2; exit 1 ;;
   esac
 
-  curl -fL --retry 3 "https://github.com/soyaos/soyaos/releases/download/v0.1.0-alpha.6/$asset" -o soya &&
-    chmod +x soya &&
+  curl -fL --retry 3 "https://github.com/soyaos/soyaos/releases/download/v0.1.0-alpha.7/$asset" -o soya.download &&
+    chmod +x soya.download &&
+    mv soya.download soya &&
     ./soya moon start
 )
 ```
+
+已安裝舊版 Moon 時，先停止程序，再到存放 `soya` 的目錄重跑下載步驟，並用原本的啟動參數重新啟動。沿用同一資料目錄可保留草稿和 Cloud 配對。Cloud Studio 的串流試跑需要 v0.1.0-alpha.7 或更新版本。
 
 開啟 [本機 Studio](http://127.0.0.1:7474/)，輸入終端機顯示的 Moon 管理金鑰。若要讓可信任區域網路的裝置連線，請指定 Mac mini 的私有 IP，例如 `./soya moon start --listen 192.168.1.20:7474`。其他裝置可開啟 `http://192.168.1.20:7474/` 並輸入相同金鑰。
 

@@ -9,7 +9,7 @@ category: guides
 
 ## 在本机启动
 
-在空目录中运行以下命令。脚本会识别 Apple 芯片或 Intel 芯片，从 [SoyaOS 发布页](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.6) 下载对应的可执行文件并启动 Moon。
+在空目录中运行以下命令。脚本会识别 Apple 芯片或 Intel 芯片，从 [SoyaOS 发布页](https://github.com/soyaos/soyaos/releases/tag/v0.1.0-alpha.7) 下载对应的可执行文件并启动 Moon。
 
 ```sh
 (
@@ -19,11 +19,14 @@ category: guides
     *) printf '%s\n' '不支持的芯片架构' >&2; exit 1 ;;
   esac
 
-  curl -fL --retry 3 "https://github.com/soyaos/soyaos/releases/download/v0.1.0-alpha.6/$asset" -o soya &&
-    chmod +x soya &&
+  curl -fL --retry 3 "https://github.com/soyaos/soyaos/releases/download/v0.1.0-alpha.7/$asset" -o soya.download &&
+    chmod +x soya.download &&
+    mv soya.download soya &&
     ./soya moon start
 )
 ```
+
+已安装旧版 Moon 时，先停止进程，再在存放 `soya` 的目录重跑下载步骤，并用原来的启动参数重启。沿用同一数据目录可保留草稿和 Cloud 配对。Cloud Studio 的流式试跑需要 v0.1.0-alpha.7 或更新版本。
 
 打开 [本机 Studio](http://127.0.0.1:7474/)，填入启动终端显示的 Moon 管理密钥。默认仅本机可访问。
 
