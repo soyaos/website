@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
+import tailwind from "@tailwindcss/vite";
 
 /*
  * i18n strategy — see src/i18n/ and docs/system-design/i18n/guidelines.md
@@ -28,5 +28,5 @@ export default defineConfig({
       redirectToDefaultLocale: false,
     },
   },
-  integrations: [tailwind({ applyBaseStyles: false })],
+  vite: { plugins: [tailwind()] },
 });

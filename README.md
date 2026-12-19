@@ -6,7 +6,7 @@
 
 Source for **[soyaos.ai](https://soyaos.ai)** — the SoyaOS marketing site.
 
-Static-rendered with Astro 5 + Tailwind, deployed to **Cloudflare Pages**.
+Static-rendered with Astro 7 + Tailwind 4, deployed to **Cloudflare Pages**.
 
 ## Pages (alpha)
 
@@ -32,32 +32,27 @@ articles) into per-locale indexes.
 
 ## Local dev
 
+Use Node.js 26.15.1 and Bun 1.4.5.
+
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run dev          # http://localhost:4321
-```
-
-Or, if Bun isn't installed:
-
-```bash
-npm install
-npm run dev
 ```
 
 ## 中文 Quickstart
 
-SoyaOS 官网源码，Astro 5 + Tailwind，部署到 Cloudflare Pages。本地：
+SoyaOS 官网源码，Astro 7 + Tailwind 4，部署到 Cloudflare Pages。本地：
 
 ```bash
-bun install
-bun run dev          # 等价于 npm install && npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
 构建产物在 `dist/`，可直接给 Cloudflare Pages / Vercel / 任意静态托管。
 
 ## Deploy
 
-This site auto-deploys to Cloudflare Pages on every push to `main` via
+This site auto-deploys to Cloudflare Pages on pushes without `[build only]` in the commit message to `main` via
 `.github/workflows/deploy.yml`. Repo secrets required (GitHub → Settings →
 Secrets and variables → Actions):
 
@@ -98,14 +93,14 @@ records automatically when you assign the domain.
 
 ## Build
 
-- **Build command**: `bun run build` (or `npm run build`).
+- **Build command**: `bun run build`.
 - **Output directory**: `dist/`.
-- **Node version**: 20.x. Bun 1.1+ works in CI too.
+- **Node version**: 26.15.1 with Bun 1.4.5. Pages serves static assets. The Pages and www redirect Workers use the Workers runtime.
 
 ## Deploy
 
 `main` is auto-deployed to the Cloudflare Pages project
-`soyaos-website` by `.github/workflows/deploy.yml` on every push.
+`soyaos-website` by `.github/workflows/deploy.yml` on pushes without `[build only]` in the commit message.
 Apex `soyaos.ai` and `www.soyaos.ai` are bound to that Pages project
 via the Cloudflare dashboard; `www.soyaos.ai` is configured as a 301
 Single Redirect Rule to `https://soyaos.ai${http.request.uri.path}`.
